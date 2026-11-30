@@ -343,10 +343,13 @@ def run():
             time.sleep(HALL_PAUSE + random.random() * 5)
             # ウォームアップ(記事ページ)の直後は間を空けずに台ページを取る(2026-11-17の検証。空けると空ページになる)
             try:
-                fetch(article_url)
+                warm = fetch(article_url)
                 n_pages += 1
             except Exception as e:
                 print(f"! [{hall_name}] 記事ページ取得失敗: {e}")
+                continue
+            if len(warm.text) < 2000:  # 記事ページが空(24時間以内に空だったものを含む)なら、台ページも空になるので取らない
+                print(f"  [{hall_name}] 記事ページが空なので、この店は次回に回す")
                 continue
 
             consecutive_empty = got = 0

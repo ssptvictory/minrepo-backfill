@@ -110,8 +110,11 @@ def run():
             if req["n"] + 1 + len(machines) > DAILY_CAP:
                 break
             time.sleep(HALL_PAUSE + random.random() * 5)
-            fetch(url)
+            warm = fetch(url)
             req["n"] += 1
+            if len(warm.text) < 2000:  # 記事ページが空なら機種ページも空になるので取らない
+                print(f"  [{hall}] 記事ページが空なので、この店は次回に回す")
+                continue
             base = url.split("?")[0]
             empty = got = 0
             for m in machines:

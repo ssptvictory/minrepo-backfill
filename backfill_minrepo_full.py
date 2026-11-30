@@ -145,6 +145,29 @@ SITE_SHORT_LIMIT = 6        # 本文の無い短いページがこの回数続�
 SITE_COOLDOWN_HOURS = 2     # 止めたあと次に1回試すまでの時間(試して5xxが続けばまた止める)
 _consecutive_5xx = 0
 _consecutive_short = 0
+_last_short_url = None
+
+# 空だったページの記録(2026-11-30)。11/30は同じ2ページ(トワーズ青梅IC店のタグページ・やすだ朝霞店の11/29の記事)が
+# 空のまま、休止明けのたびに取りに行かれ、そのたびに「空ページ6回」で2時間休止になっていた(1日5回)。
+# 1ページを3回取り直すと3回分に数えていたのも原因。→ 空だったページは24時間取りに行かない・同じページの取り直しは
+# 1回と数える(休止は「別々のページが6回続けて空」のとき)・空ページの取り直しは1回まで。
+EMPTY_URLS_PATH = DATA_DIR / "minrepo_empty_urls.json"
+EMPTY_URL_SKIP_HOURS = 24
+SHORT_PAGE_MAX_ATTEMPTS = 2   # 空ページのときの取得回数の上限(最初の1回+取り直し1回)
+
+
+class _SkippedResponse:
+    """24時間以内に空だったページの代わりに返す、中身の無い応答(アクセスはしない・回数にも数えない)。"""
+    status_code = 0
+    text = ""
+    content = b""
+    encoding = "utf-8"
+
+    def __init__(self, url):
+        self.url = url
+
+    def raise_for_status(self):
+        pass
 
 # みんレポへのアクセス数の上限(全スクリプト合計、日本時間で数える)。2026-11-28 に一時ブロックされたため設けた。
 # 毎日の更新に要る量は 全台データ 約1,500回/日 + 台ごとのBB/RB 約3,800回/日 の見込み。
@@ -221,14 +244,45 @@ def _note_status(resp: requests.Response, url: str):
 
 
 def _note_length(resp: requests.Response, url: str):
-    """本文の無い短いページが続いたら(断られているサイン)休止期限を書いて止める。"""
-    global _consecutive_short
+    """本文の無い短いページが続いたら(断られているサイン)休止期限を書いて止める。
+    同じページの取り直しは1回と数える(別々のページが SITE_SHORT_LIMIT 回続けて空なら休止)。"""
+    global _consecutive_short, _last_short_url
     if len(resp.text) < 2000:
-        _consecutive_short += 1
+        if url != _last_short_url:
+            _consecutive_short += 1
+            _last_short_url = url
         if _consecutive_short >= SITE_SHORT_LIMIT:
-            _start_site_cooldown(f"空のページが{_consecutive_short}回連続", url)
+            _start_site_cooldown(f"別々のページが{_consecutive_short}回続けて空", url)
     else:
         _consecutive_short = 0
+        _last_short_url = None
+
+
+def _load_empty_urls():
+    """{URL: 空だった時刻(UTC ISO)} のうち EMPTY_URL_SKIP_HOURS 以内のもの。"""
+    try:
+        d = json.loads(EMPTY_URLS_PATH.read_text())
+    except Exception:
+        return {}
+    limit = datetime.now(timezone.utc) - timedelta(hours=EMPTY_URL_SKIP_HOURS)
+    out = {}
+    for u, t in d.items():
+        try:
+            if datetime.fromisoformat(t) > limit:
+                out[u] = t
+        except Exception:
+            continue
+    return out
+
+
+def _mark_empty(url: str):
+    d = _load_empty_urls()
+    d[url] = datetime.now(timezone.utc).isoformat()
+    EMPTY_URLS_PATH.write_text(json.dumps(d, ensure_ascii=False, indent=0, sort_keys=True))
+
+
+def _recently_empty(url: str) -> bool:
+    return url in _load_empty_urls()
 
 
 def fetch(url: str, referer: str = None, retries: int = 3) -> requests.Response:
@@ -246,11 +300,15 @@ def fetch(url: str, referer: str = None, retries: int = 3) -> requests.Response:
     until = site_cooldown_until()
     if until:  # どのスクリプトからでも、休止中はアクセスしない
         raise SiteUnavailable(f"みんレポ休止中({until:%m-%d %H:%M}UTCまで)")
+    if _recently_empty(url):  # 24時間以内に空だったページは取りに行かない(呼び出し元には空ページとして返す)
+        print(f"    (24時間以内に空だったページなので取りに行かない: {url})")
+        return _SkippedResponse(url)
     headers = dict(HEADERS)
     if referer:
         headers["Referer"] = referer
     resp = None
-    for attempt in range(retries):
+    attempts = max(1, min(retries, SHORT_PAGE_MAX_ATTEMPTS))
+    for attempt in range(attempts):
         resp = _get(url, headers)
         _note_status(resp, url)
         resp.encoding = "utf-8"
@@ -261,9 +319,10 @@ def fetch(url: str, referer: str = None, retries: int = 3) -> requests.Response:
         _note_length(resp, url)
         if len(resp.text) >= 2000:
             return resp
-        if attempt + 1 < retries:
+        if attempt + 1 < attempts:
             _session.cookies.clear()
             time.sleep(6 + attempt * 6 + random.random() * 3)
+    _mark_empty(url)
     return resp
 
 
