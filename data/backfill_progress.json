@@ -118,7 +118,7 @@
  },
  "DAS小山": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:10:06.306209",
+  "last_synced_at": "2026-12-02T03:38:48.655573",
   "latest_article": {
    "date": "2026-11-30",
    "url": "https://min-repo.com/3501673/"
@@ -129,7 +129,7 @@
  },
  "DAS東十条店": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:08:30.900162",
+  "last_synced_at": "2026-12-02T03:37:58.271981",
   "latest_article": {
    "date": "2026-11-30",
    "url": "https://min-repo.com/3501816/"
@@ -178,12 +178,12 @@
  },
  "MGM国領店": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:08:43.239288",
+  "last_synced_at": "2026-12-02T03:38:00.501243",
   "latest_article": {
-   "date": "2026-11-30",
-   "url": "https://min-repo.com/3503574/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505413/"
   },
-  "newest_processed_date": "2026-11-30",
+  "newest_processed_date": "2026-12-01",
   "oldest_processed_date": "2025-10-04",
   "status": "done"
  },
@@ -406,7 +406,7 @@
  },
  "せんげん台DUO": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:09:22.575798",
+  "last_synced_at": "2026-12-02T03:38:34.303555",
   "latest_article": {
    "date": "2026-11-30",
    "url": "https://min-repo.com/3503568/"
@@ -439,12 +439,12 @@
  },
  "みとやジャックポット錦糸町": {
   "days_done": 355,
-  "last_synced_at": "2026-12-02T00:09:42.793630",
+  "last_synced_at": "2026-12-02T03:38:36.402665",
   "latest_article": {
-   "date": "2026-11-30",
-   "url": "https://min-repo.com/3503494/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505339/"
   },
-  "newest_processed_date": "2026-11-30",
+  "newest_processed_date": "2026-12-01",
   "oldest_processed_date": "2025-09-22",
   "status": "done"
  },
@@ -461,23 +461,23 @@
  },
  "みとや水道橋": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:06:56.754303",
+  "last_synced_at": "2026-12-02T03:37:08.168541",
   "latest_article": {
-   "date": "2026-11-30",
-   "url": "https://min-repo.com/3503449/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505305/"
   },
-  "newest_processed_date": "2026-11-30",
+  "newest_processed_date": "2026-12-01",
   "next_url": "https://min-repo.com/2653599/",
   "status": "done"
  },
  "みとや浅草千束店": {
   "days_done": 239,
-  "last_synced_at": "2026-12-02T00:07:15.658827",
+  "last_synced_at": "2026-12-02T03:37:18.067915",
   "latest_article": {
-   "date": "2026-11-30",
-   "url": "https://min-repo.com/3503324/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505284/"
   },
-  "newest_processed_date": "2026-11-30",
+  "newest_processed_date": "2026-12-01",
   "oldest_processed_date": "2026-02-10",
   "status": "done"
  },
@@ -505,12 +505,12 @@
  },
  "みとや錦糸町南口店": {
   "days_done": 299,
-  "last_synced_at": "2026-12-02T00:03:51.845220",
+  "last_synced_at": "2026-12-02T03:35:56.618063",
   "latest_article": {
-   "date": "2026-11-30",
-   "url": "https://min-repo.com/3503416/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505321/"
   },
-  "newest_processed_date": "2026-11-30",
+  "newest_processed_date": "2026-12-01",
   "oldest_processed_date": "2019-09-14",
   "status": "done"
  },
@@ -549,7 +549,7 @@
  },
  "やすだ仲宿店": {
   "days_done": 322,
-  "last_synced_at": "2026-12-02T00:03:21.509891",
+  "last_synced_at": "2026-12-02T03:35:48.446758",
   "latest_article": {
    "date": "2026-12-01",
    "url": "https://min-repo.com/3504403/"
@@ -571,23 +571,23 @@
  },
  "やすだ戸田店": {
   "days_done": 351,
-  "last_synced_at": "2026-12-02T00:09:01.237154",
+  "last_synced_at": "2026-12-02T03:38:10.672333",
   "latest_article": {
-   "date": "2026-11-30",
-   "url": "https://min-repo.com/3503102/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505197/"
   },
-  "newest_processed_date": "2026-11-30",
+  "newest_processed_date": "2026-12-01",
   "oldest_processed_date": "2020-07-07",
   "status": "done"
  },
  "やすだ所沢店": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:06:36.929696",
+  "last_synced_at": "2026-12-02T03:37:00.988173",
   "latest_article": {
-   "date": "2026-11-30",
-   "url": "https://min-repo.com/3503392/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505258/"
   },
-  "newest_processed_date": "2026-11-30",
+  "newest_processed_date": "2026-12-01",
   "oldest_processed_date": "2020-08-27",
   "status": "done"
  },
@@ -615,7 +615,7 @@
  },
  "やすだ東池袋9号店": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:30:05.035100",
+  "last_synced_at": "2026-12-02T03:38:51.569151",
   "latest_article": {
    "date": "2026-12-01",
    "url": "https://min-repo.com/3503810/"
@@ -670,12 +670,12 @@
  },
  "アイオン豊田店": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:07:26.132221",
+  "last_synced_at": "2026-12-02T03:37:31.087812",
   "latest_article": {
-   "date": "2026-11-30",
-   "url": "https://min-repo.com/3503439/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505431/"
   },
-  "newest_processed_date": "2026-11-30",
+  "newest_processed_date": "2026-12-01",
   "oldest_processed_date": "2025-10-04",
   "status": "done"
  },
@@ -714,12 +714,12 @@
  },
  "アスカ熊谷店": {
   "days_done": 365,
-  "last_synced_at": "2026-12-01T23:28:37.622495",
+  "last_synced_at": "2026-12-02T03:33:16.441629",
   "latest_article": {
-   "date": "2026-11-30",
-   "url": "https://min-repo.com/3502977/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505222/"
   },
-  "newest_processed_date": "2026-11-30",
+  "newest_processed_date": "2026-12-01",
   "oldest_processed_date": "2022-11-28",
   "status": "done"
  },
@@ -1059,7 +1059,7 @@
  },
  "エスパス日拓西武新宿駅前": {
   "days_done": 365,
-  "last_synced_at": "2026-12-01T23:20:49.596797",
+  "last_synced_at": "2026-12-02T03:32:56.716258",
   "latest_article": {
    "date": "2026-12-01",
    "url": "https://min-repo.com/3503933/"
@@ -1305,12 +1305,12 @@
  },
  "カレイド新宿店": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:02:10.355003",
+  "last_synced_at": "2026-12-02T03:35:22.585939",
   "latest_article": {
-   "date": "2026-11-30",
-   "url": "https://min-repo.com/3503447/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505179/"
   },
-  "newest_processed_date": "2026-11-30",
+  "newest_processed_date": "2026-12-01",
   "oldest_processed_date": "2025-09-30",
   "status": "done"
  },
@@ -1327,7 +1327,7 @@
  },
  "ガイアネクスト三軒茶屋I": {
   "days_done": 365,
-  "last_synced_at": "2026-12-01T23:30:24.797953",
+  "last_synced_at": "2026-12-02T03:33:54.572127",
   "latest_article": {
    "date": "2026-11-30",
    "url": "https://min-repo.com/3503455/"
@@ -1338,12 +1338,12 @@
  },
  "ガイアネクスト三軒茶屋II": {
   "days_done": 365,
-  "last_synced_at": "2026-12-01T23:30:15.830876",
+  "last_synced_at": "2026-12-02T03:33:41.184053",
   "latest_article": {
-   "date": "2026-11-30",
-   "url": "https://min-repo.com/3503413/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505065/"
   },
-  "newest_processed_date": "2026-11-30",
+  "newest_processed_date": "2026-12-01",
   "oldest_processed_date": "2025-10-04",
   "status": "done"
  },
@@ -1360,7 +1360,7 @@
  },
  "ガイアネクスト越谷": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:07:49.754984",
+  "last_synced_at": "2026-12-02T03:37:49.610791",
   "latest_article": {
    "date": "2026-11-30",
    "url": "https://min-repo.com/3503570/"
@@ -1371,23 +1371,23 @@
  },
  "ガイア大塚北口店": {
   "days_done": 361,
-  "last_synced_at": "2026-12-01T23:23:06.939121",
+  "last_synced_at": "2026-12-02T03:33:05.299023",
   "latest_article": {
-   "date": "2026-11-30",
-   "url": "https://min-repo.com/3503181/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505326/"
   },
-  "newest_processed_date": "2026-11-30",
+  "newest_processed_date": "2026-12-01",
   "oldest_processed_date": "2025-09-27",
   "status": "done"
  },
  "ガイア大島店": {
   "days_done": 365,
-  "last_synced_at": "2026-12-01T23:30:35.300679",
+  "last_synced_at": "2026-12-02T03:34:19.023709",
   "latest_article": {
-   "date": "2026-11-30",
-   "url": "https://min-repo.com/3503336/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505329/"
   },
-  "newest_processed_date": "2026-11-30",
+  "newest_processed_date": "2026-12-01",
   "oldest_processed_date": "2025-10-05",
   "status": "done"
  },
@@ -1415,12 +1415,12 @@
  },
  "ガイア曳舟": {
   "days_done": 365,
-  "last_synced_at": "2026-12-01T23:30:36.471144",
+  "last_synced_at": "2026-12-02T03:34:30.100660",
   "latest_article": {
-   "date": "2026-11-30",
-   "url": "https://min-repo.com/3503477/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505436/"
   },
-  "newest_processed_date": "2026-11-30",
+  "newest_processed_date": "2026-12-01",
   "next_url": "https://min-repo.com/2651560/",
   "status": "done"
  },
@@ -1431,18 +1431,18 @@
  },
  "ガイア瑞江ⅱ": {
   "days_done": 365,
-  "last_synced_at": "2026-12-01T23:30:42.750838",
+  "last_synced_at": "2026-12-02T03:34:38.039643",
   "latest_article": {
-   "date": "2026-11-30",
-   "url": "https://min-repo.com/3503479/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505439/"
   },
-  "newest_processed_date": "2026-11-30",
+  "newest_processed_date": "2026-12-01",
   "oldest_processed_date": "2025-10-11",
   "status": "done"
  },
  "ガイア瑞江店": {
   "days_done": 365,
-  "last_synced_at": "2026-12-01T23:30:43.522238",
+  "last_synced_at": "2026-12-02T03:34:47.918198",
   "latest_article": {
    "date": "2026-11-30",
    "url": "https://min-repo.com/3503468/"
@@ -1453,7 +1453,7 @@
  },
  "ガイア経堂店": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:07:13.284932",
+  "last_synced_at": "2026-12-02T03:37:16.054706",
   "latest_article": {
    "date": "2026-11-30",
    "url": "https://min-repo.com/3503097/"
@@ -1633,10 +1633,10 @@
  },
  "グランドホール西高島平店": {
   "days_done": 365,
-  "last_synced_at": "2026-11-30T15:15:16.839517",
+  "last_synced_at": "2026-12-02T03:31:25.000138",
   "latest_article": {
-   "date": "2026-11-29",
-   "url": "https://min-repo.com/3500797/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505103/"
   },
   "newest_processed_date": "2026-11-29",
   "next_url": "https://min-repo.com/2653333/",
@@ -1666,7 +1666,7 @@
  },
  "コア21": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:30:21.661337",
+  "last_synced_at": "2026-12-02T03:38:54.614070",
   "latest_article": {
    "date": "2026-12-01",
    "url": "https://min-repo.com/3503866/"
@@ -1858,12 +1858,12 @@
  },
  "サンドラ大塚店": {
   "days_done": 88,
-  "last_synced_at": "2026-12-02T00:04:31.176650",
+  "last_synced_at": "2026-12-02T03:36:13.879851",
   "latest_article": {
-   "date": "2026-11-30",
-   "url": "https://min-repo.com/3503510/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505322/"
   },
-  "newest_processed_date": "2026-11-30",
+  "newest_processed_date": "2026-12-01",
   "oldest_processed_date": "2026-07-11",
   "status": "done"
  },
@@ -2135,23 +2135,23 @@
  },
  "スロットジパング": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:05:37.122057",
+  "last_synced_at": "2026-12-02T03:36:46.320699",
   "latest_article": {
-   "date": "2026-11-30",
-   "url": "https://min-repo.com/3503078/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505226/"
   },
-  "newest_processed_date": "2026-11-30",
+  "newest_processed_date": "2026-12-01",
   "next_url": "https://min-repo.com/2653290/",
   "status": "done"
  },
  "スーパーセブン西八王子店": {
   "days_done": 116,
-  "last_synced_at": "2026-12-01T23:30:13.110485",
+  "last_synced_at": "2026-12-02T03:33:26.971284",
   "latest_article": {
-   "date": "2026-11-30",
-   "url": "https://min-repo.com/3502790/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505131/"
   },
-  "newest_processed_date": "2026-11-30",
+  "newest_processed_date": "2026-12-01",
   "oldest_processed_date": "2026-07-01",
   "status": "done"
  },
@@ -2288,7 +2288,7 @@
  },
  "トワーズ東久留米店": {
   "days_done": 133,
-  "last_synced_at": "2026-12-02T00:08:56.164586",
+  "last_synced_at": "2026-12-02T03:38:07.822666",
   "latest_article": {
    "date": "2026-11-30",
    "url": "https://min-repo.com/3502812/"
@@ -2299,7 +2299,7 @@
  },
  "トワーズ羽村店": {
   "days_done": 163,
-  "last_synced_at": "2026-12-02T00:08:41.089854",
+  "last_synced_at": "2026-12-02T03:37:59.339900",
   "latest_article": {
    "date": "2026-11-30",
    "url": "https://min-repo.com/3502737/"
@@ -2310,7 +2310,7 @@
  },
  "トワーズ西八店": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:09:08.116205",
+  "last_synced_at": "2026-12-02T03:38:22.406009",
   "latest_article": {
    "date": "2026-11-30",
    "url": "https://min-repo.com/3502855/"
@@ -2321,7 +2321,7 @@
  },
  "トワーズ青梅IC店": {
   "days_done": 187,
-  "last_synced_at": "2026-12-02T00:08:00.084511",
+  "last_synced_at": "2026-12-02T03:37:51.012619",
   "latest_article": {
    "date": "2026-11-30",
    "url": "https://min-repo.com/3502739/"
@@ -2332,7 +2332,7 @@
  },
  "ドキわくランド中河原駅前店": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:08:03.841284",
+  "last_synced_at": "2026-12-02T03:37:52.652228",
   "latest_article": {
    "date": "2026-11-30",
    "url": "https://min-repo.com/3503092/"
@@ -2387,7 +2387,7 @@
  },
  "ニュークラウン綾瀬店": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:03:29.118517",
+  "last_synced_at": "2026-12-02T03:35:50.227470",
   "latest_article": {
    "date": "2026-11-30",
    "url": "https://min-repo.com/3503483/"
@@ -2409,10 +2409,10 @@
  },
  "ニュースター一ツ家店": {
   "days_done": 365,
-  "last_synced_at": "2026-11-30T15:15:14.167405",
+  "last_synced_at": "2026-12-02T03:30:58.860842",
   "latest_article": {
-   "date": "2026-11-29",
-   "url": "https://min-repo.com/3500967/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505009/"
   },
   "newest_processed_date": "2026-11-29",
   "next_url": "https://min-repo.com/2653341/",
@@ -2420,12 +2420,12 @@
  },
  "ニューダイエイ": {
   "days_done": 359,
-  "last_synced_at": "2026-11-30T15:15:19.099840",
+  "last_synced_at": "2026-12-02T03:32:14.458499",
   "latest_article": {
-   "date": "2026-11-29",
-   "url": "https://min-repo.com/3500905/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3504250/"
   },
-  "newest_processed_date": "2026-11-29",
+  "newest_processed_date": "2026-12-01",
   "oldest_processed_date": "2025-08-17",
   "status": "done"
  },
@@ -2653,12 +2653,12 @@
  },
  "パラッツォ千川店": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:01:11.808560",
+  "last_synced_at": "2026-12-02T03:34:50.764575",
   "latest_article": {
-   "date": "2026-11-30",
-   "url": "https://min-repo.com/3502420/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505426/"
   },
-  "newest_processed_date": "2026-11-30",
+  "newest_processed_date": "2026-12-01",
   "oldest_processed_date": "2025-11-07",
   "status": "done"
  },
@@ -2697,7 +2697,7 @@
  },
  "パラッツォ葛西店": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:01:17.662240",
+  "last_synced_at": "2026-12-02T03:35:05.344073",
   "latest_article": {
    "date": "2026-12-01",
    "url": "https://min-repo.com/3503873/"
@@ -2976,7 +2976,7 @@
  },
  "ピーアーク新田": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:30:38.894948",
+  "last_synced_at": "2026-12-02T03:38:57.849432",
   "latest_article": {
    "date": "2026-12-01",
    "url": "https://min-repo.com/3504499/"
@@ -3161,7 +3161,7 @@
  },
  "ベガスベガス新宿東南口店": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:10:00.674828",
+  "last_synced_at": "2026-12-02T03:38:45.924353",
   "latest_article": {
    "date": "2026-11-30",
    "url": "https://min-repo.com/3503578/"
@@ -3242,7 +3242,7 @@
  },
  "マルキ戸田店": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:08:18.018907",
+  "last_synced_at": "2026-12-02T03:37:54.280659",
   "latest_article": {
    "date": "2026-11-30",
    "url": "https://min-repo.com/3502898/"
@@ -3263,10 +3263,10 @@
  },
  "マルハンメガシティ2000蒲田7": {
   "days_done": 365,
-  "last_synced_at": "2026-11-30T15:15:18.325449",
+  "last_synced_at": "2026-12-02T03:31:49.219559",
   "latest_article": {
-   "date": "2026-11-29",
-   "url": "https://min-repo.com/3501061/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3504940/"
   },
   "newest_processed_date": "2026-11-29",
   "oldest_processed_date": "2025-11-03",
@@ -3279,51 +3279,51 @@
  },
  "マルハン上里店": {
   "days_done": 359,
-  "last_synced_at": "2026-12-02T00:07:45.959038",
+  "last_synced_at": "2026-12-02T03:37:40.810902",
   "latest_article": {
-   "date": "2026-11-30",
-   "url": "https://min-repo.com/3503362/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505348/"
   },
-  "newest_processed_date": "2026-11-30",
+  "newest_processed_date": "2026-12-01",
   "oldest_processed_date": "2025-09-24",
   "status": "done"
  },
  "マルハン亀有店": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:05:12.190804",
+  "last_synced_at": "2026-12-02T03:36:39.212177",
   "latest_article": {
-   "date": "2026-11-30",
-   "url": "https://min-repo.com/3503501/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505352/"
   },
-  "newest_processed_date": "2026-11-30",
+  "newest_processed_date": "2026-12-01",
   "oldest_processed_date": "2025-10-01",
   "status": "done"
  },
  "マルハン入間店": {
   "days_done": 359,
-  "last_synced_at": "2026-12-02T00:05:44.084474",
+  "last_synced_at": "2026-12-02T03:36:54.005989",
   "latest_article": {
-   "date": "2026-11-30",
-   "url": "https://min-repo.com/3503505/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505366/"
   },
-  "newest_processed_date": "2026-11-30",
+  "newest_processed_date": "2026-12-01",
   "oldest_processed_date": "2025-09-24",
   "status": "done"
  },
  "マルハン八王子四谷店": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:04:28.582631",
+  "last_synced_at": "2026-12-02T03:36:09.411244",
   "latest_article": {
-   "date": "2026-11-30",
-   "url": "https://min-repo.com/3503346/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505350/"
   },
-  "newest_processed_date": "2026-11-30",
+  "newest_processed_date": "2026-12-01",
   "oldest_processed_date": "2025-10-06",
   "status": "done"
  },
  "マルハン大山店": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:05:06.366570",
+  "last_synced_at": "2026-12-02T03:36:37.347209",
   "latest_article": {
    "date": "2026-11-30",
    "url": "https://min-repo.com/3503356/"
@@ -3334,29 +3334,29 @@
  },
  "マルハン小岩店": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:04:53.958199",
+  "last_synced_at": "2026-12-02T03:36:24.616648",
   "latest_article": {
-   "date": "2026-11-30",
-   "url": "https://min-repo.com/3503502/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505139/"
   },
-  "newest_processed_date": "2026-11-30",
+  "newest_processed_date": "2026-12-01",
   "oldest_processed_date": "2025-10-05",
   "status": "done"
  },
  "マルハン川口店": {
   "days_done": 360,
-  "last_synced_at": "2026-12-02T00:04:47.811851",
+  "last_synced_at": "2026-12-02T03:36:18.720327",
   "latest_article": {
-   "date": "2026-11-30",
-   "url": "https://min-repo.com/3503115/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505341/"
   },
-  "newest_processed_date": "2026-11-30",
+  "newest_processed_date": "2026-12-01",
   "oldest_processed_date": "2025-09-25",
   "status": "done"
  },
  "マルハン川越店": {
   "days_done": 358,
-  "last_synced_at": "2026-12-02T00:03:37.314455",
+  "last_synced_at": "2026-12-02T03:35:51.997632",
   "latest_article": {
    "date": "2026-12-01",
    "url": "https://min-repo.com/3505124/"
@@ -3367,12 +3367,12 @@
  },
  "マルハン所沢店": {
   "days_done": 359,
-  "last_synced_at": "2026-12-02T00:05:00.806237",
+  "last_synced_at": "2026-12-02T03:36:30.584101",
   "latest_article": {
-   "date": "2026-11-30",
-   "url": "https://min-repo.com/3503200/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505311/"
   },
-  "newest_processed_date": "2026-11-30",
+  "newest_processed_date": "2026-12-01",
   "oldest_processed_date": "2025-09-25",
   "status": "done"
  },
@@ -3411,7 +3411,7 @@
  },
  "マルハン東大和店": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:04:10.902122",
+  "last_synced_at": "2026-12-02T03:36:07.748982",
   "latest_article": {
    "date": "2026-12-01",
    "url": "https://min-repo.com/3505085/"
@@ -3427,7 +3427,7 @@
  },
  "マルハン池袋SLOT-BASE": {
   "days_done": 359,
-  "last_synced_at": "2026-12-02T00:02:14.429804",
+  "last_synced_at": "2026-12-02T03:35:35.045866",
   "latest_article": {
    "date": "2026-12-01",
    "url": "https://min-repo.com/3505006/"
@@ -3438,7 +3438,7 @@
  },
  "マルハン池袋店": {
   "days_done": 349,
-  "last_synced_at": "2026-12-02T00:03:54.018597",
+  "last_synced_at": "2026-12-02T03:36:05.586153",
   "latest_article": {
    "date": "2026-12-01",
    "url": "https://min-repo.com/3505007/"
@@ -3515,7 +3515,7 @@
  },
  "ミュー川口芝店": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:01:53.923126",
+  "last_synced_at": "2026-12-02T03:35:16.953102",
   "latest_article": {
    "date": "2026-12-01",
    "url": "https://min-repo.com/3504811/"
@@ -3597,7 +3597,7 @@
  },
  "メガガイア岩槻店": {
   "days_done": 358,
-  "last_synced_at": "2026-12-02T00:07:21.615735",
+  "last_synced_at": "2026-12-02T03:37:27.043222",
   "latest_article": {
    "date": "2026-11-30",
    "url": "https://min-repo.com/3503562/"
@@ -3608,12 +3608,12 @@
  },
  "メガガイア明大前店": {
   "days_done": 365,
-  "last_synced_at": "2026-12-01T23:30:33.945084",
+  "last_synced_at": "2026-12-02T03:34:05.029773",
   "latest_article": {
-   "date": "2026-11-30",
-   "url": "https://min-repo.com/3503343/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505372/"
   },
-  "newest_processed_date": "2026-11-30",
+  "newest_processed_date": "2026-12-01",
   "oldest_processed_date": "2025-10-03",
   "status": "done"
  },
@@ -3832,7 +3832,7 @@
  },
  "ライオン": {
   "days_done": 364,
-  "last_synced_at": "2026-12-02T00:07:48.086273",
+  "last_synced_at": "2026-12-02T03:37:48.548530",
   "latest_article": {
    "date": "2026-11-30",
    "url": "https://min-repo.com/3503482/"
@@ -3930,23 +3930,23 @@
  },
  "三栄ホール": {
   "days_done": 108,
-  "last_synced_at": "2026-12-01T23:30:26.190618",
+  "last_synced_at": "2026-12-02T03:33:56.715938",
   "latest_article": {
-   "date": "2026-11-30",
-   "url": "https://min-repo.com/3502819/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505128/"
   },
-  "newest_processed_date": "2026-11-30",
+  "newest_processed_date": "2026-12-01",
   "oldest_processed_date": "2023-03-03",
   "status": "done"
  },
  "上尾ウノ": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:09:18.821859",
+  "last_synced_at": "2026-12-02T03:38:25.267604",
   "latest_article": {
-   "date": "2026-11-30",
-   "url": "https://min-repo.com/3503549/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3505168/"
   },
-  "newest_processed_date": "2026-11-30",
+  "newest_processed_date": "2026-12-01",
   "oldest_processed_date": "2025-11-02",
   "status": "done"
  },
@@ -4150,7 +4150,7 @@
  },
  "有楽町DUO": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:09:04.679557",
+  "last_synced_at": "2026-12-02T03:38:20.664049",
   "latest_article": {
    "date": "2026-11-30",
    "url": "https://min-repo.com/3503529/"
@@ -4161,7 +4161,7 @@
  },
  "有楽町ウノ": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:02:51.153180",
+  "last_synced_at": "2026-12-02T03:35:40.015782",
   "latest_article": {
    "date": "2026-12-01",
    "url": "https://min-repo.com/3504818/"
@@ -4242,7 +4242,7 @@
  },
  "楽園池袋店グリーンサイド": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:02:33.298674",
+  "last_synced_at": "2026-12-02T03:35:38.448604",
   "latest_article": {
    "date": "2026-12-01",
    "url": "https://min-repo.com/3504233/"
@@ -4341,7 +4341,7 @@
  },
  "秋葉原UNO": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:01:36.522782",
+  "last_synced_at": "2026-12-02T03:35:11.974065",
   "latest_article": {
    "date": "2026-12-01",
    "url": "https://min-repo.com/3503753/"
@@ -4363,12 +4363,12 @@
  },
  "第一プラザ八潮店": {
   "days_done": 365,
-  "last_synced_at": "2026-12-02T00:03:10.868870",
+  "last_synced_at": "2026-12-02T03:35:41.241131",
   "latest_article": {
    "date": "2026-12-01",
    "url": "https://min-repo.com/3504739/"
   },
-  "newest_processed_date": "2026-11-30",
+  "newest_processed_date": "2026-12-01",
   "oldest_processed_date": "2025-10-22",
   "status": "done"
  },
@@ -4418,12 +4418,12 @@
  },
  "第一プラザ笠幡店": {
   "days_done": 365,
-  "last_synced_at": "2026-11-30T15:15:20.175433",
+  "last_synced_at": "2026-12-02T03:32:33.072888",
   "latest_article": {
-   "date": "2026-11-29",
-   "url": "https://min-repo.com/3500943/"
+   "date": "2026-12-01",
+   "url": "https://min-repo.com/3504271/"
   },
-  "newest_processed_date": "2026-11-29",
+  "newest_processed_date": "2026-12-01",
   "oldest_processed_date": "2025-11-01",
   "status": "done"
  },
