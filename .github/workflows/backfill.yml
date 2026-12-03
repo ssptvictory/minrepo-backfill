@@ -27,12 +27,20 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      # 決めた時刻(明け方)だけ間隔の短時間テストを走らせ、その時間帯はいつもの収集を止める(data/pacing_test_plan.json)
+      - name: Pacing test slot
+        id: slot
+        continue-on-error: true
+        run: python3 -u pacing_test_slot.py
+
       - name: Run backfill
+        if: steps.slot.outputs.skip != 'true'
         continue-on-error: true
         run: python3 backfill_minrepo_full.py
 
       # 台ごとのBB/RB(以前は別ワークフロー unit_bonus_history.yml で並行して動いていた)
       - name: Run unit bonus history (BB/RB)
+        if: steps.slot.outputs.skip != 'true'
         continue-on-error: true
         env:
           UNIT_BONUS_TIME_BUDGET: "700"
@@ -40,6 +48,7 @@ jobs:
 
       # 推薦地域の店だけのスランプグラフ(ACCESS_POLICY.md)。みんレポへのアクセスが安定してから AREA_SLUMP_ENABLED を "1" にする
       - name: Run area slump graphs
+        if: steps.slot.outputs.skip != 'true'
         continue-on-error: true
         env:
           AREA_SLUMP_ENABLED: "0"
@@ -48,6 +57,7 @@ jobs:
 
       # みんレポに店のページがある店の一覧(サイトマップから1回だけ、robots.txtを確認してから。30日以内に取っていれば何もしない)
       - name: Hall index from sitemap (once)
+        if: steps.slot.outputs.skip != 'true'
         continue-on-error: true
         run: python3 scrape_minrepo_hall_index.py
 
