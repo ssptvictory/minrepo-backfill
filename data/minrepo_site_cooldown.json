@@ -1,1 +1,1 @@
-{"until": "2026-12-03T13:49:00.000235+00:00", "reason": "続けて取るページが別々に4回続けて空", "last_url": "https://min-repo.com/3496077/?num=1131", "level": 0, "minutes": 15, "started": "2026-12-03T13:34:00.000235+00:00", "resolved": true, "resolved_at": "2026-12-03T13:41:11.615605+00:00"}
+{"until": "2026-12-03T14:15:47.115264+00:00", "reason": "500が2回連続", "last_url": "https://min-repo.com/3505672/", "level": 1, "minutes": 30, "started": "2026-12-03T13:45:47.115264+00:00", "resolved": true, "resolved_at": "2026-12-03T13:46:52.902782+00:00"}

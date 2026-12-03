@@ -1,2 +1,4 @@
 {"t": "2026-12-03T13:34:00+00:00", "event": "start", "reason": "続けて取るページが別々に4回続けて空", "level": 0, "minutes": 15, "url": "https://min-repo.com/3496077/?num=1131", "interval_s": 10.0}
 {"t": "2026-12-03T13:41:11+00:00", "event": "probe_ok", "level": 0, "url": "https://min-repo.com/3506489/", "interval_s": 10.0}
+{"t": "2026-12-03T13:45:47+00:00", "event": "start", "reason": "500が2回連続", "level": 1, "minutes": 30, "url": "https://min-repo.com/3505672/", "interval_s": 10.0}
+{"t": "2026-12-03T13:46:52+00:00", "event": "probe_ok", "level": 1, "url": "https://min-repo.com/3505622/", "interval_s": 10.0}
