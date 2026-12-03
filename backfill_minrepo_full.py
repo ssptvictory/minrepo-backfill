@@ -48,6 +48,7 @@ import json
 import os
 import random
 import re
+import sys
 import time
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
@@ -226,9 +227,62 @@ def _count_request():
     BUDGET_PATH.write_text(json.dumps(b))
 
 
+# アクセスの記録(2026-12-03): 空ページ・5xxが「アクセスが多すぎて断られている」ためかを確かめるため、
+# 1回ごとに時刻・ページの種類・ステータス・本文の長さ・応答時間・待ってほしい合図(Retry-After)を記録する。
+# アクセスは増やさない。日本時間の日付ごとのファイルで、14日より古いものは消す。
+FETCH_LOG_DIR = DATA_DIR / "minrepo_fetch_log"
+FETCH_LOG_KEEP_DAYS = 14
+_fetch_log_pruned = False
+
+
+def _page_kind(url: str) -> str:
+    if "/tag/" in url:
+        return "tag"
+    if "?num=" in url:
+        return "unit"
+    if "kishu=all" in url:
+        return "all"
+    if "kishu=" in url:
+        return "kishu"
+    return "article"
+
+
+def _log_fetch(url: str, resp, elapsed: float, error: str = None):
+    global _fetch_log_pruned
+    try:
+        FETCH_LOG_DIR.mkdir(parents=True, exist_ok=True)
+        if not _fetch_log_pruned:
+            limit = (jst_now() - timedelta(days=FETCH_LOG_KEEP_DAYS)).date().isoformat()
+            for p in FETCH_LOG_DIR.glob("*.jsonl"):
+                if p.stem < limit:
+                    p.unlink()
+            _fetch_log_pruned = True
+        rec = {"t": datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
+               "s": Path(sys.argv[0]).stem, "k": _page_kind(url), "u": url.replace("https://min-repo.com", ""),
+               "st": getattr(resp, "status_code", None), "n": len(resp.content) if resp is not None else None,
+               "ms": round(elapsed * 1000)}
+        if resp is not None:
+            for h in ("Retry-After", "Server", "CF-Cache-Status", "X-RateLimit-Remaining"):
+                if resp.headers.get(h):
+                    rec[h] = resp.headers.get(h)
+        if error:
+            rec["err"] = error[:200]
+        with open(FETCH_LOG_DIR / f"{jst_now().date().isoformat()}.jsonl", "a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    except Exception:
+        pass   # 記録の失敗で収集を止めない
+
+
 def _get(url: str, headers: dict) -> requests.Response:
     _count_request()
-    return _session.get(url, headers=headers, timeout=15)
+    t0 = time.time()
+    try:
+        resp = _session.get(url, headers=headers, timeout=15)
+    except Exception as e:
+        _log_fetch(url, None, time.time() - t0, f"{type(e).__name__}: {e}")
+        raise
+    _log_fetch(url, resp, time.time() - t0)
+    return resp
 
 
 def _note_status(resp: requests.Response, url: str):

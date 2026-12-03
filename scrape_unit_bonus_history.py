@@ -54,8 +54,9 @@ PROGRESS_PATH = SCRIPT_DIR / "data" / "unit_bonus_progress.json"
 RUN_ID = os.environ.get("GITHUB_RUN_ID") or f"local{int(time.time())}"
 
 TIME_BUDGET_SECONDS = int(os.environ.get("UNIT_BONUS_TIME_BUDGET", "600"))
-UNIT_REQUEST_DELAY = 0.5  # 同一ホール内で台を連続取得する間の間隔(短め。検証の結果、
-# ウォームアップ直後や長い間隔を挟むと空レスポンスになる現象を確認したため)
+UNIT_REQUEST_DELAY = 1.0  # 同一ホール内で台を連続取得する間の間隔。以前は0.5秒(ウォームアップ直後や長い間隔を挟むと
+# 空レスポンスになる現象を確認したため短めにしていた)。2026-12-03 相手の負担を考えて1秒に(ユーザー判断)。
+# 空ページが増えるかは data/minrepo_fetch_log/ で確かめる
 MAX_CONSECUTIVE_EMPTY = 2  # 空レスポンスがこの回数連続したらそのホールを切り上げる(保険)
 
 _start_time = time.time()
