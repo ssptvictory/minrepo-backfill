@@ -204,8 +204,11 @@ def jst_now():
 
 def site_cooldown_until():
     try:
-        until = datetime.fromisoformat(json.loads(SITE_COOLDOWN_PATH.read_text())["until"])
+        st = json.loads(SITE_COOLDOWN_PATH.read_text())
+        until = datetime.fromisoformat(st["until"])
     except Exception:
+        return None
+    if st.get("resolved"):   # 試しの1回が通って解除済みなら、期限前でも休止ではない
         return None
     return until if until > datetime.now(timezone.utc) else None
 
