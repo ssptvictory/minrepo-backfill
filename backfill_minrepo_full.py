@@ -124,12 +124,16 @@ def _ensure_challenge_solved(resp: requests.Response):
     m = re.search(r"action=w_scd_n&_ajax_nonce=([a-f0-9]+)", resp.text)
     if m:
         _count_request()
-        _session.post(
-            "https://min-repo.com/wp-admin/admin-ajax.php",
-            headers=HEADERS,
-            data={"action": "w_scd_n", "_ajax_nonce": m.group(1)},
-            timeout=15,
-        )
+        _pace()
+        try:
+            _session.post(
+                "https://min-repo.com/wp-admin/admin-ajax.php",
+                headers=HEADERS,
+                data={"action": "w_scd_n", "_ajax_nonce": m.group(1)},
+                timeout=15,
+            )
+        finally:
+            _pacing_after_request()
         return True
 
     m = re.search(r"\$\.cookie\(\s*'_d2'\s*,\s*'([^']+)'", resp.text)
@@ -142,11 +146,19 @@ def _ensure_challenge_solved(resp: requests.Response):
 
 SITE_COOLDOWN_PATH = DATA_DIR / "minrepo_site_cooldown.json"  # サイト全体の休止期限(全収集スクリプト共通、commitする)
 SITE_ERROR_LIMIT = 5        # サーバーエラー(5xx)がこの回数続いたら、サイトに断られているとみなして全収集を止める
-SITE_SHORT_LIMIT = 6        # 本文の無い短いページがこの回数続いても同じく止める(空ページ=断られているサイン)
-SITE_COOLDOWN_HOURS = 2     # 止めたあと次に1回試すまでの時間(試して5xxが続けばまた止める)
+SITE_SHORT_LIMIT = 6        # 最初に取るページ(タグ・記事など、Refererなし)が別々に6つ続けて空でも同じく止める
+FOLLOWUP_SHORT_LIMIT = 12   # 続けて取るページ(台・全台一覧・機種、Refererあり)は間をあけると空になることがある(11/17の検証)ので、
+                            # 断られた判定には使わず、念のため別々に12続けて空なら止める
+# 休止は「断られたら15分待って1回だけ試す。だめなら30分→60分→120分」(2026-12-03、以前は一律2時間)。
+# 試しの1回が通れば普通に再開。再開して60分以内にまた断られたら、前回の1段上から始める。
+COOLDOWN_STEPS_MIN = [15, 30, 60, 120]
+COOLDOWN_ESCALATE_WITHIN_MIN = 60
+COOLDOWN_HISTORY_PATH = DATA_DIR / "minrepo_cooldown_history.jsonl"
 _consecutive_5xx = 0
 _consecutive_short = 0
 _last_short_url = None
+_consecutive_short_f = 0
+_last_short_url_f = None
 
 # 空だったページの記録(2026-11-30)。11/30は同じ2ページ(トワーズ青梅IC店のタグページ・やすだ朝霞店の11/29の記事)が
 # 空のまま、休止明けのたびに取りに行かれ、そのたびに「空ページ6回」で2時間休止になっていた(1日5回)。
@@ -198,10 +210,143 @@ def site_cooldown_until():
     return until if until > datetime.now(timezone.utc) else None
 
 
-def _start_site_cooldown(reason: str, url: str):
-    until = datetime.now(timezone.utc) + timedelta(hours=SITE_COOLDOWN_HOURS)
-    SITE_COOLDOWN_PATH.write_text(json.dumps({"until": until.isoformat(), "reason": reason, "last_url": url}, ensure_ascii=False))
-    raise SiteUnavailable(f"{reason}。{until:%m-%d %H:%M}UTCまで全収集を休止")
+def _cooldown_state():
+    try:
+        return json.loads(SITE_COOLDOWN_PATH.read_text())
+    except Exception:
+        return {}
+
+
+def _cooldown_history(event: dict):
+    try:
+        rec = {"t": datetime.now(timezone.utc).isoformat(timespec="seconds"), **event,
+               "interval_s": _pacing_load().get("interval")}
+        with open(COOLDOWN_HISTORY_PATH, "a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    except Exception:
+        pass
+
+
+def _start_site_cooldown(reason: str, url: str, level: int = None, count_refusal: bool = True):
+    """休止を始める。level=None なら、前回の休止が明けて60分以内なら1段上、それ以外は15分から。
+    count_refusal=False(休止明けの試しの1回が断られた場合)は、同じ断られ方の続きなので間隔の試験では数えない。"""
+    prev = _cooldown_state()
+    now = datetime.now(timezone.utc)
+    if level is None:
+        level = 0
+        try:
+            if prev.get("resolved_at") and now - datetime.fromisoformat(prev["resolved_at"]) < timedelta(minutes=COOLDOWN_ESCALATE_WITHIN_MIN):
+                level = int(prev.get("level", 0)) + 1
+        except Exception:
+            pass
+    level = min(level, len(COOLDOWN_STEPS_MIN) - 1)
+    minutes = COOLDOWN_STEPS_MIN[level]
+    until = now + timedelta(minutes=minutes)
+    SITE_COOLDOWN_PATH.write_text(json.dumps({"until": until.isoformat(), "reason": reason, "last_url": url, "level": level,
+                                              "minutes": minutes, "started": now.isoformat(), "resolved": False}, ensure_ascii=False))
+    _cooldown_history({"event": "start", "reason": reason, "level": level, "minutes": minutes, "url": url})
+    if count_refusal:
+        _pacing_on_refusal()
+    raise SiteUnavailable(f"{reason}。{minutes}分休止({until:%m-%d %H:%M}UTCまで)。明けたら1回だけ試す")
+
+
+def _probe_pending():
+    """休止が明けた後、まだ試しの1回をしていない状態か。"""
+    st = _cooldown_state()
+    if not st or st.get("resolved", True):
+        return None
+    try:
+        return st if datetime.fromisoformat(st["until"]) <= datetime.now(timezone.utc) else None
+    except Exception:
+        return None
+
+
+def _probe_resolved(st: dict, url: str):
+    st = dict(st, resolved=True, resolved_at=datetime.now(timezone.utc).isoformat())
+    SITE_COOLDOWN_PATH.write_text(json.dumps(st, ensure_ascii=False))
+    _cooldown_history({"event": "probe_ok", "level": st.get("level"), "url": url})
+
+
+# ---- 一定間隔の試験(2026-12-03) ----
+# 全スクリプトの全アクセスを「前のアクセスから最低 interval 秒あける」。10秒から始め、断られずに
+# PACING_STAGE_REQUESTS 回続いたら次の段(短い間隔)へ。同じ段で2回断られたら1段戻して、そこで止める(settled)。
+# 10秒でも2回断られたら15秒にして止める。状態と経過は data/minrepo_pacing.json。1日/1時間の上限はそのまま。
+PACING_PATH = DATA_DIR / "minrepo_pacing.json"
+LAST_REQUEST_PATH = DATA_DIR / "minrepo_last_request.txt"
+PACING_STEPS = [10.0, 6.0, 4.0, 3.0, 2.0, 1.5, 1.0]
+PACING_STAGE_REQUESTS = 1500
+PACING_REFUSALS_TO_SETTLE = 2
+_last_request_t = None
+
+
+def _pacing_load():
+    try:
+        return json.loads(PACING_PATH.read_text())
+    except Exception:
+        return {"stage": 0, "interval": PACING_STEPS[0], "count": 0, "refusals": 0, "settled": False, "limit": None,
+                "started": datetime.now(timezone.utc).isoformat(timespec="seconds"), "history": []}
+
+
+def _pacing_save(p):
+    try:
+        PACING_PATH.write_text(json.dumps(p, ensure_ascii=False, indent=1))
+    except Exception:
+        pass
+
+
+def _pace():
+    """前のアクセス(他のスクリプト・前回の実行も含む)から interval 秒たつまで待つ。"""
+    global _last_request_t
+    if _last_request_t is None:
+        try:
+            _last_request_t = float(LAST_REQUEST_PATH.read_text().strip())
+        except Exception:
+            _last_request_t = 0.0
+    wait = _last_request_t + float(_pacing_load().get("interval", PACING_STEPS[0])) - time.time()
+    if wait > 0:
+        time.sleep(wait)
+
+
+def _pacing_after_request():
+    global _last_request_t
+    _last_request_t = time.time()
+    try:
+        LAST_REQUEST_PATH.write_text(f"{_last_request_t:.3f}")
+    except Exception:
+        pass
+    p = _pacing_load()
+    p["count"] = p.get("count", 0) + 1
+    if not p.get("settled") and p["count"] >= PACING_STAGE_REQUESTS and p.get("stage", 0) < len(PACING_STEPS) - 1:
+        p["history"].append({"t": datetime.now(timezone.utc).isoformat(timespec="seconds"), "event": "passed",
+                             "interval": p["interval"], "requests": p["count"], "refusals": p.get("refusals", 0)})
+        p["stage"] += 1
+        p["interval"] = PACING_STEPS[p["stage"]]
+        p["count"], p["refusals"] = 0, 0
+        print(f"[間隔の試験] {p['history'][-1]['interval']}秒で{PACING_STAGE_REQUESTS}回断られなかったので {p['interval']}秒へ")
+    _pacing_save(p)
+
+
+def _pacing_on_refusal():
+    p = _pacing_load()
+    if p.get("settled"):
+        return
+    p["refusals"] = p.get("refusals", 0) + 1
+    p["count"] = 0       # 次の段へ進むには、また断られずに PACING_STAGE_REQUESTS 回続く必要がある
+    ev = {"t": datetime.now(timezone.utc).isoformat(timespec="seconds"), "event": "refused", "interval": p["interval"],
+          "refusals": p["refusals"]}
+    if p["refusals"] >= PACING_REFUSALS_TO_SETTLE:
+        p["limit"] = p["interval"]
+        if p.get("stage", 0) > 0:
+            p["stage"] -= 1
+            p["interval"] = PACING_STEPS[p["stage"]]
+        else:
+            p["interval"] = 15.0
+        p["settled"] = True
+        ev["event"] = "settled"
+        ev["new_interval"] = p["interval"]
+        print(f"[間隔の試験] {p['limit']}秒で{p['refusals']}回断られたので {p['interval']}秒に戻して固定")
+    p["history"].append(ev)
+    _pacing_save(p)
 
 
 def request_budget():
@@ -275,12 +420,15 @@ def _log_fetch(url: str, resp, elapsed: float, error: str = None):
 
 def _get(url: str, headers: dict) -> requests.Response:
     _count_request()
+    _pace()
     t0 = time.time()
     try:
         resp = _session.get(url, headers=headers, timeout=15)
     except Exception as e:
+        _pacing_after_request()
         _log_fetch(url, None, time.time() - t0, f"{type(e).__name__}: {e}")
         raise
+    _pacing_after_request()
     _log_fetch(url, resp, time.time() - t0)
     return resp
 
@@ -297,10 +445,22 @@ def _note_status(resp: requests.Response, url: str):
     resp.raise_for_status()
 
 
-def _note_length(resp: requests.Response, url: str):
+def _note_length(resp: requests.Response, url: str, followup: bool = False):
     """本文の無い短いページが続いたら(断られているサイン)休止期限を書いて止める。
-    同じページの取り直しは1回と数える(別々のページが SITE_SHORT_LIMIT 回続けて空なら休止)。"""
-    global _consecutive_short, _last_short_url
+    同じページの取り直しは1回と数える。最初に取るページ(Refererなし)は別々に SITE_SHORT_LIMIT 回、
+    続けて取るページ(Refererあり。間をあけると空になることがある)は FOLLOWUP_SHORT_LIMIT 回続けて空なら休止。"""
+    global _consecutive_short, _last_short_url, _consecutive_short_f, _last_short_url_f
+    if followup:
+        if len(resp.text) < 2000:
+            if url != _last_short_url_f:
+                _consecutive_short_f += 1
+                _last_short_url_f = url
+            if _consecutive_short_f >= FOLLOWUP_SHORT_LIMIT:
+                _start_site_cooldown(f"続けて取るページが別々に{_consecutive_short_f}回続けて空", url)
+        else:
+            _consecutive_short_f = 0
+            _last_short_url_f = None
+        return
     if len(resp.text) < 2000:
         if url != _last_short_url:
             _consecutive_short += 1
@@ -360,6 +520,21 @@ def fetch(url: str, referer: str = None, retries: int = 3) -> requests.Response:
     headers = dict(HEADERS)
     if referer:
         headers["Referer"] = referer
+    probe = _probe_pending()
+    if probe:  # 休止明けの試しの1回: 取り直さず、通れば再開・だめなら次の段の休止
+        resp = _get(url, headers)
+        resp.encoding = "utf-8"
+        if resp.status_code < 500 and _ensure_challenge_solved(resp):
+            resp = _get(url, headers)
+            resp.encoding = "utf-8"
+        if resp.status_code >= 500 or len(resp.text) < 2000:
+            _cooldown_history({"event": "probe_ng", "level": probe.get("level"), "url": url, "status": resp.status_code,
+                               "bytes": len(resp.content)})
+            _start_site_cooldown(f"休止明けの試しの1回も断られた({resp.status_code})", url, level=int(probe.get("level", 0)) + 1, count_refusal=False)
+        _probe_resolved(probe, url)
+        print(f"    (休止明けの試しの1回が通ったので再開: {url})")
+        resp.raise_for_status()
+        return resp
     resp = None
     attempts = max(1, min(retries, SHORT_PAGE_MAX_ATTEMPTS))
     for attempt in range(attempts):
@@ -370,7 +545,7 @@ def fetch(url: str, referer: str = None, retries: int = 3) -> requests.Response:
             resp = _get(url, headers)
             _note_status(resp, url)
             resp.encoding = "utf-8"
-        _note_length(resp, url)
+        _note_length(resp, url, followup=referer is not None)
         if len(resp.text) >= 2000:
             return resp
         if attempt + 1 < attempts:
