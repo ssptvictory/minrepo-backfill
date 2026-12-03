@@ -6,3 +6,5 @@
 {"t": "2026-12-03T14:50:47+00:00", "event": "probe_ok", "level": 2, "url": "https://min-repo.com/tag/%E3%82%AA%E3%83%BC%E3%83%91%E3%82%B9%E3%83%BB%E3%83%AF%E3%83%B3%E3%82%A2%E3%83%8D%E3%83%83%E3%82%AF%E3%82%B9%E7%AB%8B%E7%9F%B3%E5%BA%97/", "interval_s": 10.0}
 {"t": "2026-12-03T18:32:09+00:00", "event": "start", "reason": "続けて取るページが別々に4回続けて空", "level": 0, "minutes": 15, "url": "https://min-repo.com/3496253/?num=333", "interval_s": 10.0}
 {"t": "2026-12-03T18:39:18+00:00", "event": "probe_ok", "level": 0, "url": "https://min-repo.com/3506615/", "interval_s": 10.0}
+{"t": "2026-12-03T19:12:24+00:00", "event": "start", "reason": "続けて取るページが別々に4回続けて空", "level": 1, "minutes": 30, "url": "https://min-repo.com/3506888/?num=422", "interval_s": 10.0}
+{"t": "2026-12-03T19:13:27+00:00", "event": "probe_ok", "level": 1, "url": "https://min-repo.com/3505587/", "interval_s": 10.0}
