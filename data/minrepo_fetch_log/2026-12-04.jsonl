@@ -288,3 +288,17 @@
 {"t": "2026-12-03T18:01:31.677+00:00", "s": "scrape_unit_bonus_history", "k": "article", "u": "/3507140/", "st": 200, "n": 408, "ms": 211, "Server": "nginx"}
 {"t": "2026-12-03T18:01:41.881+00:00", "s": "scrape_unit_bonus_history", "k": "article", "u": "/3507140/", "st": 200, "n": 408, "ms": 205, "Server": "nginx"}
 {"t": "2026-12-03T18:02:02.280+00:00", "s": "scrape_unit_bonus_history", "k": "article", "u": "/3507140/", "st": 200, "n": 408, "ms": 206, "Server": "nginx"}
+{"t": "2026-12-03T18:31:57.675+00:00", "s": "pacing_quick_test", "k": "article", "u": "/3507030/", "st": 200, "n": 408, "ms": 734, "Server": "nginx"}
+{"t": "2026-12-03T18:32:00.522+00:00", "s": "pacing_quick_test", "k": "article", "u": "/3507030/", "st": 200, "n": 77169, "ms": 644, "Server": "nginx"}
+{"t": "2026-12-03T18:32:01.728+00:00", "s": "pacing_quick_test", "k": "unit", "u": "/3507030/?num=473", "st": 200, "n": 0, "ms": 206, "Server": "nginx"}
+{"t": "2026-12-03T18:32:02.940+00:00", "s": "pacing_quick_test", "k": "unit", "u": "/3507030/?num=476", "st": 200, "n": 0, "ms": 212, "Server": "nginx"}
+{"t": "2026-12-03T18:32:04.149+00:00", "s": "pacing_quick_test", "k": "article", "u": "/3496253/", "st": 200, "n": 408, "ms": 209, "Server": "nginx"}
+{"t": "2026-12-03T18:32:06.972+00:00", "s": "pacing_quick_test", "k": "article", "u": "/3496253/", "st": 200, "n": 79392, "ms": 605, "Server": "nginx"}
+{"t": "2026-12-03T18:32:08.230+00:00", "s": "pacing_quick_test", "k": "unit", "u": "/3496253/?num=284", "st": 200, "n": 0, "ms": 259, "Server": "nginx"}
+{"t": "2026-12-03T18:32:09.433+00:00", "s": "pacing_quick_test", "k": "unit", "u": "/3496253/?num=333", "st": 200, "n": 0, "ms": 203, "Server": "nginx"}
+{"t": "2026-12-03T18:33:09.677+00:00", "s": "pacing_quick_test", "k": "article", "u": "/3506556/", "st": 200, "n": 408, "ms": 218, "Server": "nginx"}
+{"t": "2026-12-03T18:33:12.121+00:00", "s": "pacing_quick_test", "k": "article", "u": "/3506556/", "st": 200, "n": 408, "ms": 204, "Server": "nginx"}
+{"t": "2026-12-03T18:35:12.839+00:00", "s": "pacing_quick_test", "k": "article", "u": "/3505810/", "st": 200, "n": 408, "ms": 718, "Server": "nginx"}
+{"t": "2026-12-03T18:35:15.270+00:00", "s": "pacing_quick_test", "k": "article", "u": "/3505810/", "st": 200, "n": 408, "ms": 220, "Server": "nginx"}
+{"t": "2026-12-03T18:39:15.996+00:00", "s": "pacing_quick_test", "k": "article", "u": "/3506615/", "st": 200, "n": 408, "ms": 724, "Server": "nginx"}
+{"t": "2026-12-03T18:39:18.800+00:00", "s": "pacing_quick_test", "k": "article", "u": "/3506615/", "st": 200, "n": 80394, "ms": 594, "Server": "nginx"}
