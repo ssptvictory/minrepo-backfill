@@ -8,3 +8,4 @@
 {"t": "2026-12-03T18:39:18+00:00", "event": "probe_ok", "level": 0, "url": "https://min-repo.com/3506615/", "interval_s": 10.0}
 {"t": "2026-12-03T19:12:24+00:00", "event": "start", "reason": "続けて取るページが別々に4回続けて空", "level": 1, "minutes": 30, "url": "https://min-repo.com/3506888/?num=422", "interval_s": 10.0}
 {"t": "2026-12-03T19:13:27+00:00", "event": "probe_ok", "level": 1, "url": "https://min-repo.com/3505587/", "interval_s": 10.0}
+{"t": "2026-12-03T19:53:06+00:00", "event": "start", "reason": "別々のページが3回続けて空", "level": 2, "minutes": 60, "url": "https://min-repo.com/3507064/", "interval_s": 10.0}
