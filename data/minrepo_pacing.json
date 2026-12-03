@@ -1,10 +1,17 @@
 {
  "stage": 0,
  "interval": 10.0,
- "count": 513,
- "refusals": 0,
+ "count": 0,
+ "refusals": 1,
  "settled": false,
  "limit": null,
  "started": "2026-12-03T14:50:47+00:00",
- "history": []
+ "history": [
+  {
+   "t": "2026-12-03T22:09:49+00:00",
+   "event": "refused",
+   "interval": 10.0,
+   "refusals": 1
+  }
+ ]
 }
