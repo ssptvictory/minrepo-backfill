@@ -367,8 +367,18 @@ def request_budget():
     return b if b.get("date") == today else {"date": today, "total": 0, "hours": {}}
 
 
+REQUEST_DAILY_PATH = DATA_DIR / "minrepo_request_daily.jsonl"   # 日ごとのアクセス数の記録(日付が変わった最初のアクセスで前日分を足す)
+
+
 def _count_request():
     """1回のアクセスを数える。上限を超えるなら送らずに BudgetExhausted を投げる。"""
+    try:
+        raw = json.loads(BUDGET_PATH.read_text())
+        if raw.get("date") and raw["date"] != jst_now().date().isoformat():
+            with open(REQUEST_DAILY_PATH, "a", encoding="utf-8") as f:
+                f.write(json.dumps(raw, ensure_ascii=False) + "\n")
+    except Exception:
+        pass
     b = request_budget()
     hour = f"{jst_now().hour:02d}"
     if b["total"] >= DAILY_REQUEST_CAP:
