@@ -302,7 +302,8 @@ def _pace():
             _last_request_t = float(LAST_REQUEST_PATH.read_text().strip())
         except Exception:
             _last_request_t = 0.0
-    wait = _last_request_t + float(_pacing_load().get("interval", PACING_STEPS[0])) - time.time()
+    override = os.environ.get("MINREPO_PACING_OVERRIDE")   # 短時間の間隔テスト(pacing_quick_test.py)用。本番の試験の段は動かさない
+    wait = _last_request_t + float(override or _pacing_load().get("interval", PACING_STEPS[0])) - time.time()
     if wait > 0:
         time.sleep(wait)
 
@@ -314,6 +315,8 @@ def _pacing_after_request():
         LAST_REQUEST_PATH.write_text(f"{_last_request_t:.3f}")
     except Exception:
         pass
+    if os.environ.get("MINREPO_PACING_OVERRIDE"):
+        return
     p = _pacing_load()
     p["count"] = p.get("count", 0) + 1
     if not p.get("settled") and p["count"] >= PACING_STAGE_REQUESTS and p.get("stage", 0) < len(PACING_STEPS) - 1:
@@ -327,6 +330,8 @@ def _pacing_after_request():
 
 
 def _pacing_on_refusal():
+    if os.environ.get("MINREPO_PACING_OVERRIDE"):
+        return
     p = _pacing_load()
     if p.get("settled"):
         return
