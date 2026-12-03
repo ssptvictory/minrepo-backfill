@@ -46,6 +46,11 @@ jobs:
           AREA_SLUMP_TIME_BUDGET: "240"
         run: python3 scrape_area_slump.py
 
+      # みんレポに店のページがある店の一覧(サイトマップから1回だけ、robots.txtを確認してから。30日以内に取っていれば何もしない)
+      - name: Hall index from sitemap (once)
+        continue-on-error: true
+        run: python3 scrape_minrepo_hall_index.py
+
       - name: Update heartbeat (keeps scheduled workflow active)
         run: date -u +"%Y-%m-%dT%H:%M:%SZ" > last_run.txt
 
