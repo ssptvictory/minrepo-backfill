@@ -25,3 +25,4 @@
 {"t": "2026-12-04T16:27:50+00:00", "event": "start", "reason": "別々のページが6回続けて空", "level": 2, "minutes": 60, "url": "https://min-repo.com/tag/%E3%83%9E%E3%83%AB%E3%83%8F%E3%83%B3%E9%9D%92%E6%A2%85%E6%96%B0%E7%94%BA%E5%BA%97/", "interval_s": 15.0}
 {"t": "2026-12-04T17:30:58+00:00", "event": "probe_ng", "level": 2, "url": "https://min-repo.com/tag/%E3%83%9E%E3%83%AB%E3%83%8F%E3%83%B3%E9%9D%92%E6%A2%85%E6%96%B0%E7%94%BA%E5%BA%97/", "status": 200, "bytes": 0, "interval_s": 15.0}
 {"t": "2026-12-04T17:30:58+00:00", "event": "start", "reason": "休止明けの試しの1回も断られた(200)", "level": 3, "minutes": 120, "url": "https://min-repo.com/tag/%E3%83%9E%E3%83%AB%E3%83%8F%E3%83%B3%E9%9D%92%E6%A2%85%E6%96%B0%E7%94%BA%E5%BA%97/", "interval_s": 15.0}
+{"t": "2026-12-04T19:31:00+00:00", "event": "probe_ok", "level": 3, "url": "https://min-repo.com/tag/%E3%83%9E%E3%83%AB%E3%83%8F%E3%83%B3%E9%9D%92%E6%A2%85%E6%96%B0%E7%94%BA%E5%BA%97/", "interval_s": 15.0}
