@@ -17,6 +17,9 @@ jobs:
   backfill:
     runs-on: ubuntu-latest
     timeout-minutes: 35
+    env:
+      # スランプグラフの実験のスイッチ(2026-12-04 有効化)。"0" にするか data/slump_experiment.json の期限を過ぎると止まる
+      AREA_SLUMP_ENABLED: "1"
     steps:
       - uses: actions/checkout@v4
 
@@ -38,22 +41,38 @@ jobs:
         continue-on-error: true
         run: python3 backfill_minrepo_full.py
 
-      # 台ごとのBB/RB(以前は別ワークフロー unit_bonus_history.yml で並行して動いていた)
-      - name: Run unit bonus history (BB/RB)
+      # ここから先(BB/RB とスランプ)で使う時間は合わせて940秒まで(以前の BB/RB 700秒+スランプ 240秒と同じ)。
+      # 順番: 毎日の全台データ(上) → 優先地域の店のBB/RB → スランプ → 地域外の店のBB/RB(残りの時間・回数)
+      - name: Set time limit for BB/RB and slump
+        if: steps.slot.outputs.skip != 'true'
+        run: echo "COLLECT_PHASE_DEADLINE=$(( $(date +%s) + 940 ))" >> "$GITHUB_ENV"
+
+      # 台ごとのBB/RB: 優先地域の店(data/priority_halls.json)
+      - name: Run unit bonus history (BB/RB, priority halls)
         if: steps.slot.outputs.skip != 'true'
         continue-on-error: true
         env:
+          UNIT_BONUS_SCOPE: "priority"
           UNIT_BONUS_TIME_BUDGET: "700"
         run: python3 scrape_unit_bonus_history.py
 
-      # 推薦地域の店だけのスランプグラフ(ACCESS_POLICY.md)。みんレポへのアクセスが安定してから AREA_SLUMP_ENABLED を "1" にする
+      # AT機の初当りの検証のためのスランプグラフ(ACCESS_POLICY.md)。店・機種・期間(60日)・1日600回は data/slump_experiment.json。
+      # 期限を過ぎたら何もしない(自動では延長しない)。AREA_SLUMP_ENABLED(上の env)を "0" にすれば止まる
       - name: Run area slump graphs
         if: steps.slot.outputs.skip != 'true'
         continue-on-error: true
         env:
-          AREA_SLUMP_ENABLED: "0"
           AREA_SLUMP_TIME_BUDGET: "240"
         run: python3 scrape_area_slump.py
+
+      # 台ごとのBB/RB: 地域外の店(最後に取ってから日数がたった台から。スランプの今日の残り回数は1日の上限から残す)
+      - name: Run unit bonus history (BB/RB, other halls)
+        if: steps.slot.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          UNIT_BONUS_SCOPE: "outside"
+          UNIT_BONUS_TIME_BUDGET: "940"
+        run: python3 scrape_unit_bonus_history.py
 
       # みんレポに店のページがある店の一覧(サイトマップから1回だけ、robots.txtを確認してから。30日以内に取っていれば何もしない)
       - name: Hall index from sitemap (once)

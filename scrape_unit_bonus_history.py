@@ -46,7 +46,7 @@ from bs4 import BeautifulSoup
 # min-repo.com向けの、セッション維持+Bot対策JSチャレンジ解決込みのfetch()を
 # backfill_minrepo_full.pyから再利用する(同じサイト向けに既に動作確認済みの
 # ロジックのため、重複実装しない)。
-from backfill_minrepo_full import SiteUnavailable, fetch
+from backfill_minrepo_full import DAILY_REQUEST_CAP, SiteUnavailable, fetch, request_budget
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 SHARDS_DIR = SCRIPT_DIR / "data" / "unit_bonus_shards"
@@ -54,6 +54,10 @@ PROGRESS_PATH = SCRIPT_DIR / "data" / "unit_bonus_progress.json"
 RUN_ID = os.environ.get("GITHUB_RUN_ID") or f"local{int(time.time())}"
 
 TIME_BUDGET_SECONDS = int(os.environ.get("UNIT_BONUS_TIME_BUDGET", "600"))
+PHASE_DEADLINE = float(os.environ.get("COLLECT_PHASE_DEADLINE") or 0)  # BB/RB とスランプで分け合う時間の締め切り(UNIX秒)
+# どの店を取るか(2026-12-04): priority=優先地域の店だけ / outside=それ以外の店だけ / all=両方(優先地域が先)。
+# backfill.yml では 毎日の全台データ → priority → スランプ → outside の順に動かす
+SCOPE = os.environ.get("UNIT_BONUS_SCOPE", "all")
 UNIT_REQUEST_DELAY = 1.0  # 同一ホール内で台を連続取得する間の間隔。以前は0.5秒(ウォームアップ直後や長い間隔を挟むと
 # 空レスポンスになる現象を確認したため短めにしていた)。2026-12-03 相手の負担を考えて1秒に(ユーザー判断)。
 # 空ページが増えるかは data/minrepo_fetch_log/ で確かめる
@@ -63,7 +67,10 @@ _start_time = time.time()
 
 
 def time_left():
-    return TIME_BUDGET_SECONDS - (time.time() - _start_time)
+    left = TIME_BUDGET_SECONDS - (time.time() - _start_time)
+    if PHASE_DEADLINE:
+        left = min(left, PHASE_DEADLINE - time.time())
+    return left
 
 
 def get_latest_article_url(hall_name: str):
@@ -223,6 +230,12 @@ def load_target_units():
     # BB/RB 333,061行中114,445行)。台ごとに最新日の機種だけを対象にする。
     df = df.sort_values("play_date").drop_duplicates(["hall_name", "unit_number"], keep="last")
     df = df[df["machine_name"].isin(target_names)]
+    # 差枚の枚数が公開されておらず使えない店は取らない(2026-12-04、data/excluded_bonus_halls.json)
+    try:
+        excluded = set(json.load(open(SCRIPT_DIR / "data" / "excluded_bonus_halls.json", encoding="utf-8"))["halls"])
+    except (OSError, ValueError, KeyError):
+        excluded = set()
+    df = df[~df["hall_name"].isin(excluded)]
     df = df.merge(lookup[["machine_name", "category"]].drop_duplicates("machine_name"), on="machine_name", how="left")
     return df[["hall_name", "machine_name", "unit_number", "category"]]
 
@@ -235,11 +248,13 @@ SLUMP_CATEGORIES = {"at"}
 FLUSH_INTERVAL_SECONDS = 60
 
 
-def flush(progress, hall_article_url, unit_last_fetched, collected_rows, shard_path):
+def flush(progress, hall_article_url, unit_last_fetched, collected_rows, shard_path, unit_last_tried=None):
     """長時間(ローカルで数時間)実行する場合、途中でクラッシュ/中断しても
     その時点までの成果が失われないよう、定期的に進捗とデータを書き出す。"""
     progress["hall_article_url"] = hall_article_url
     progress["unit_last_fetched"] = unit_last_fetched
+    if unit_last_tried is not None:
+        progress["unit_last_tried"] = unit_last_tried
     save_progress(progress)
     if collected_rows:
         df_out = pd.DataFrame(collected_rows)
@@ -278,6 +293,52 @@ def latest_articles():
     return out
 
 
+def slump_reserve():
+    """地域外の店を取るときに、スランプの実験の今日の残り回数を1日の上限から残しておく(スランプを先にするため)。"""
+    if SCOPE != "outside":
+        return 0
+    try:
+        import scrape_area_slump  # 循環importを避けるためここで読む
+        return scrape_area_slump.remaining_requests_today()
+    except Exception as e:
+        print(f"(スランプの残り回数を読めなかった: {e})")
+        return 0
+
+
+def plan_visits(targets, articles, unit_last_fetched, unit_last_tried, priority):
+    """取る店の順番と、店ごとに取る台(最大 MAX_UNITS_PER_VISIT 台)を決める。
+
+    取り直しの時期が来た台(前回取れた記事の日から REFRESH_DAYS 日以上新しい記事が出ている台)だけを対象にし、
+    「最後に取った(または取ろうとした)記事の日」が古い台から取る。店の順番もその店で一番古い台の日で決める。
+    取ろうとして空だった台は取った扱いにはしないが、順番は後ろに回す(毎回同じ店・同じ台ばかりにならないように)。
+    戻り値: [(店, 記事の日, 記事URL, [台の行...]), ...]
+    """
+    visits = []
+    for hall_name, hall_units in targets.groupby("hall_name", sort=False):
+        in_priority = hall_name in priority
+        if (SCOPE == "priority" and not in_priority) or (SCOPE == "outside" and in_priority):
+            continue
+        if hall_name not in articles:
+            continue
+        art_date, article_url = articles[hall_name]
+        due = []
+        for _, row in hall_units.iterrows():
+            key = f"{hall_name}|{row['unit_number']}"
+            covered = unit_last_fetched.get(key)
+            if covered and (art_date - date.fromisoformat(covered)).days < REFRESH_DAYS:
+                continue
+            order = max(covered or "0000", unit_last_tried.get(key, "0000"))
+            due.append((order, row["unit_number"], row))
+        if not due:
+            continue
+        due.sort(key=lambda x: (x[0], x[1]))
+        units = [r for _, _, r in due[:MAX_UNITS_PER_VISIT]]
+        visits.append(((not in_priority) if SCOPE == "all" else False, due[0][0], random.random(),
+                       hall_name, art_date, article_url, units))
+    visits.sort(key=lambda v: v[:3])
+    return [v[3:] for v in visits]
+
+
 def run():
     SHARDS_DIR.mkdir(parents=True, exist_ok=True)
     print("対象(ホール,機種,台番号)読み込み中...")
@@ -287,6 +348,7 @@ def run():
     progress = load_progress()
     hall_article_url = progress["hall_article_url"]
     unit_last_fetched = progress["unit_last_fetched"]
+    unit_last_tried = progress.setdefault("unit_last_tried", {})  # 取ろうとして空だった台の記事の日(順番を後ろに回すためだけに使う)
     # 値の意味を「取った日」から「取れたデータの一番新しい日」に変えた(2026-11-28)。
     # 古い値は取った日で、古い記事を見ていた台は実際のデータがもっと前で止まっているため、保存済みのBB/RBから求め直す
     if not progress.get("values_are_article_dates"):
@@ -306,39 +368,28 @@ def run():
     shard_path = SHARDS_DIR / f"shard_{RUN_ID}.parquet"
     last_flush = time.time()
     n_pages = n_units_ok = 0
-    no_article = 0
     dead_halls = 0
 
-    # 推薦する地域の店(priority_halls.json)を先に、その中でデータが一番古い台を持つ店から取る
-    # (上限の中で取りきれない日があっても、抜けができにくいように。2026-11-29 地域優先を追加)
+    # 2026-12-04: 優先地域の店(priority_halls.json)と地域外の店を別々の段で取る(SCOPE)。
+    # どちらも「最後に取った(取ろうとした)記事の日」が一番古い台から取る。地域外の店は上限で打ち切られやすいので、
+    # 毎回同じ店ばかりにならないようにするため(1台のページに過去10日分が載るので、間隔が延びても抜けは一部で済む)
     try:
         priority = set(json.load(open(SCRIPT_DIR / "data" / "priority_halls.json", encoding="utf-8"))["halls"])
     except (OSError, ValueError, KeyError):
         priority = set()
-    oldest = {}
-    for h, n in zip(targets["hall_name"], targets["unit_number"]):
-        oldest[h] = min(oldest.get(h, "9999"), unit_last_fetched.get(f"{h}|{n}", "0000"))
-    halls = sorted(oldest, key=lambda h: (h not in priority, oldest[h], random.random()))
+    no_article = targets.loc[~targets["hall_name"].isin(articles), "hall_name"].nunique()
+    visits = plan_visits(targets, articles, unit_last_fetched, unit_last_tried, priority)
+    reserve = slump_reserve()
+    print(f"範囲: {SCOPE} / 取り直しの時期が来た台がある店 {len(visits)}"
+          + (f" / スランプの残り {reserve}回を1日の上限から残す" if reserve else ""))
 
     try:
-        for hall_name in halls:
+        for hall_name, art_date, article_url, units_to_fetch in visits:
             if time_left() <= 0:
                 break
-            if hall_name not in articles:
-                no_article += 1
-                continue
-            art_date, article_url = articles[hall_name]
-            hall_units = targets[targets["hall_name"] == hall_name]
-
-            units_to_fetch = []
-            for _, row in hall_units.iterrows():
-                covered = unit_last_fetched.get(f"{hall_name}|{row['unit_number']}")
-                if covered and (art_date - date.fromisoformat(covered)).days < REFRESH_DAYS:
-                    continue
-                units_to_fetch.append(row)
-            if not units_to_fetch:
-                continue
-            units_to_fetch = units_to_fetch[:MAX_UNITS_PER_VISIT]
+            if reserve and request_budget()["total"] + reserve >= DAILY_REQUEST_CAP:
+                print(f"1日の上限({DAILY_REQUEST_CAP}回)のうちスランプの残り{reserve}回に達したので、地域外の店はここまで")
+                break
             hall_article_url[hall_name] = article_url
 
             time.sleep(HALL_PAUSE + random.random() * 5)
@@ -351,11 +402,15 @@ def run():
                 continue
             if len(warm.text) < 2000:  # 記事ページが空(24時間以内に空だったものを含む)なら、台ページも空になるので取らない
                 print(f"  [{hall_name}] 記事ページが空なので、この店は次回に回す")
+                for row in units_to_fetch:
+                    unit_last_tried[f"{hall_name}|{row['unit_number']}"] = art_date.isoformat()
                 continue
 
             consecutive_empty = got = 0
             for row in units_to_fetch:
                 if time_left() <= 0:
+                    break
+                if reserve and request_budget()["total"] + reserve >= DAILY_REQUEST_CAP:
                     break
                 if consecutive_empty >= MAX_CONSECUTIVE_EMPTY:
                     print(f"  [{hall_name}] 中身の無いページが{consecutive_empty}回続いたので、この店は次回に回す")
@@ -378,13 +433,14 @@ def run():
                         p["slump_graph"] = None
                     collected_rows.append({"hall_name": hall_name, "machine_name": row["machine_name"],
                                            "unit_number": row["unit_number"], "play_date": play_date, **p})
+                unit_last_tried[key] = art_date.isoformat()
                 if parsed:
                     unit_last_fetched[key] = art_date.isoformat()
                     got += 1
                 time.sleep(UNIT_REQUEST_DELAY)
 
                 if time.time() - last_flush >= FLUSH_INTERVAL_SECONDS:
-                    flush(progress, hall_article_url, unit_last_fetched, collected_rows, shard_path)
+                    flush(progress, hall_article_url, unit_last_fetched, collected_rows, shard_path, unit_last_tried)
                     last_flush = time.time()
             n_units_ok += got
             print(f"  [{hall_name}] 記事{art_date}: {got}/{len(units_to_fetch)}台")
@@ -395,7 +451,7 @@ def run():
     except SiteUnavailable as e:
         print(f"! {e}")
 
-    flush(progress, hall_article_url, unit_last_fetched, collected_rows, shard_path)
+    flush(progress, hall_article_url, unit_last_fetched, collected_rows, shard_path, unit_last_tried)
     print(f"\n今回: {n_pages}ページ取得、{n_units_ok}台分 / {len(collected_rows)}行"
           f" / 最新記事がまだ分からず飛ばした店 {no_article}")
     print(f"累計取得済み台数: {len(unit_last_fetched)} / {len(targets)}")
