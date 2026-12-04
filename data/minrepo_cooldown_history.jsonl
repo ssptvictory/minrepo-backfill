@@ -28,3 +28,4 @@
 {"t": "2026-12-04T19:31:00+00:00", "event": "probe_ok", "level": 3, "url": "https://min-repo.com/tag/%E3%83%9E%E3%83%AB%E3%83%8F%E3%83%B3%E9%9D%92%E6%A2%85%E6%96%B0%E7%94%BA%E5%BA%97/", "interval_s": 15.0}
 {"t": "2026-12-04T20:50:54+00:00", "event": "start", "reason": "別々のページが6回続けて空", "level": 0, "minutes": 15, "url": "https://min-repo.com/3507061/", "interval_s": 15.0}
 {"t": "2026-12-04T21:18:13+00:00", "event": "probe_ok", "level": 0, "url": "https://min-repo.com/tag/%E4%B8%89%E3%83%8E%E8%BC%AAUNO/", "interval_s": 15.0}
+{"t": "2026-12-04T22:15:09+00:00", "event": "start", "reason": "別々のページが6回続けて空", "level": 1, "minutes": 30, "url": "https://min-repo.com/tag/%E3%82%AC%E3%82%A4%E3%82%A2%E6%9B%B3%E8%88%9F/", "interval_s": 15.0}
