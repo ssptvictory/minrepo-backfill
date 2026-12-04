@@ -22,3 +22,4 @@
 {"t": "2026-12-04T13:58:29+00:00", "event": "probe_ok", "level": 0, "url": "https://min-repo.com/tag/%E7%A7%8B%E8%91%89%E5%8E%9FUNO/", "interval_s": 15.0}
 {"t": "2026-12-04T14:55:53+00:00", "event": "start", "reason": "別々のページが6回続けて空", "level": 1, "minutes": 30, "url": "https://min-repo.com/tag/%E3%82%B3%E3%83%B3%E3%82%B5%E3%83%BC%E3%83%88%E3%83%9B%E3%83%BC%E3%83%AB%E5%BF%97%E6%9D%91/", "interval_s": 15.0}
 {"t": "2026-12-04T15:31:00+00:00", "event": "probe_ok", "level": 1, "url": "https://min-repo.com/tag/%E3%82%B3%E3%83%B3%E3%82%B5%E3%83%BC%E3%83%88%E3%83%9B%E3%83%BC%E3%83%AB%E5%BF%97%E6%9D%91/", "interval_s": 15.0}
+{"t": "2026-12-04T16:27:50+00:00", "event": "start", "reason": "別々のページが6回続けて空", "level": 2, "minutes": 60, "url": "https://min-repo.com/tag/%E3%83%9E%E3%83%AB%E3%83%8F%E3%83%B3%E9%9D%92%E6%A2%85%E6%96%B0%E7%94%BA%E5%BA%97/", "interval_s": 15.0}
