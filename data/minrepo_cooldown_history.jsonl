@@ -29,3 +29,5 @@
 {"t": "2026-12-04T20:50:54+00:00", "event": "start", "reason": "別々のページが6回続けて空", "level": 0, "minutes": 15, "url": "https://min-repo.com/3507061/", "interval_s": 15.0}
 {"t": "2026-12-04T21:18:13+00:00", "event": "probe_ok", "level": 0, "url": "https://min-repo.com/tag/%E4%B8%89%E3%83%8E%E8%BC%AAUNO/", "interval_s": 15.0}
 {"t": "2026-12-04T22:15:09+00:00", "event": "start", "reason": "別々のページが6回続けて空", "level": 1, "minutes": 30, "url": "https://min-repo.com/tag/%E3%82%AC%E3%82%A4%E3%82%A2%E6%9B%B3%E8%88%9F/", "interval_s": 15.0}
+{"t": "2026-12-04T22:50:50+00:00", "event": "probe_ng", "level": 1, "url": "https://min-repo.com/tag/%E3%82%AC%E3%82%A4%E3%82%A2%E6%9B%B3%E8%88%9F/", "status": 200, "bytes": 0, "interval_s": 15.0}
+{"t": "2026-12-04T22:50:50+00:00", "event": "start", "reason": "休止明けの試しの1回も断られた(200)", "level": 2, "minutes": 60, "url": "https://min-repo.com/tag/%E3%82%AC%E3%82%A4%E3%82%A2%E6%9B%B3%E8%88%9F/", "interval_s": 15.0}

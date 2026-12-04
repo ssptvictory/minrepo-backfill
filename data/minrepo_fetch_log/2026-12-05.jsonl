@@ -220,3 +220,4 @@
 {"t": "2026-12-04T22:14:39.121+00:00", "s": "backfill_minrepo_full", "k": "tag", "u": "/tag/%E3%82%AC%E3%82%A4%E3%82%A2%E5%A4%A7%E5%B3%B6%E5%BA%97/", "st": 200, "n": 0, "ms": 213, "Server": "nginx"}
 {"t": "2026-12-04T22:14:54.332+00:00", "s": "backfill_minrepo_full", "k": "tag", "u": "/tag/%E3%82%AC%E3%82%A4%E3%82%A2%E5%A4%A7%E5%B3%B6%E5%BA%97/", "st": 200, "n": 0, "ms": 212, "Server": "nginx"}
 {"t": "2026-12-04T22:15:09.556+00:00", "s": "backfill_minrepo_full", "k": "tag", "u": "/tag/%E3%82%AC%E3%82%A4%E3%82%A2%E6%9B%B3%E8%88%9F/", "st": 200, "n": 0, "ms": 223, "Server": "nginx"}
+{"t": "2026-12-04T22:50:50.463+00:00", "s": "backfill_minrepo_full", "k": "tag", "u": "/tag/%E3%82%AC%E3%82%A4%E3%82%A2%E6%9B%B3%E8%88%9F/", "st": 200, "n": 0, "ms": 1096, "Server": "nginx"}
