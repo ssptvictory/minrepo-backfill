@@ -35,3 +35,5 @@
 {"t": "2026-12-04T23:51:05+00:00", "event": "start", "reason": "休止明けの試しの1回も断られた(500)", "level": 3, "minutes": 120, "url": "https://min-repo.com/3506444/", "interval_s": 15.0}
 {"t": "2026-12-05T01:51:11+00:00", "event": "probe_ng", "level": 3, "url": "https://min-repo.com/3505820/", "status": 200, "bytes": 0, "interval_s": 15.0}
 {"t": "2026-12-05T01:51:11+00:00", "event": "start", "reason": "休止明けの試しの1回も断られた(200)", "level": 3, "minutes": 120, "url": "https://min-repo.com/3505820/", "interval_s": 15.0}
+{"t": "2026-12-05T03:51:56+00:00", "event": "probe_ng", "level": 3, "url": "https://min-repo.com/3505820/", "status": 200, "bytes": 408, "interval_s": 15.0}
+{"t": "2026-12-05T03:51:56+00:00", "event": "start", "reason": "休止明けの試しの1回も断られた(200)", "level": 3, "minutes": 120, "url": "https://min-repo.com/3505820/", "interval_s": 15.0}

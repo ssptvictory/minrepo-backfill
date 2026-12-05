@@ -223,3 +223,5 @@
 {"t": "2026-12-04T22:50:50.463+00:00", "s": "backfill_minrepo_full", "k": "tag", "u": "/tag/%E3%82%AC%E3%82%A4%E3%82%A2%E6%9B%B3%E8%88%9F/", "st": 200, "n": 0, "ms": 1096, "Server": "nginx"}
 {"t": "2026-12-04T23:51:05.486+00:00", "s": "scrape_unit_bonus_history", "k": "article", "u": "/3506444/", "st": 500, "n": 2482, "ms": 573, "Server": "nginx"}
 {"t": "2026-12-05T01:51:11.913+00:00", "s": "scrape_unit_bonus_history", "k": "article", "u": "/3505820/", "st": 200, "n": 0, "ms": 904, "Server": "nginx"}
+{"t": "2026-12-05T03:51:26.077+00:00", "s": "scrape_area_slump", "k": "article", "u": "/3505820/", "st": 200, "n": 408, "ms": 701, "Server": "nginx"}
+{"t": "2026-12-05T03:51:56.690+00:00", "s": "scrape_area_slump", "k": "article", "u": "/3505820/", "st": 200, "n": 408, "ms": 329, "Server": "nginx"}
