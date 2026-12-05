@@ -7,7 +7,7 @@ on:
   workflow_dispatch: {}
 
 concurrency:
-  group: minpachi-entry-rule
+  group: minpachi
   cancel-in-progress: false
 
 permissions:
