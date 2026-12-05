@@ -41,3 +41,5 @@
 {"t": "2026-12-05T06:58:00+00:00", "event": "start", "reason": "別々のページが6回続けて空", "level": 3, "minutes": 120, "url": "https://min-repo.com/tag/%E3%83%A9%E3%82%A4%E3%82%AA%E3%83%B3/", "interval_s": 15.0}
 {"t": "2026-12-05T09:01:02+00:00", "event": "probe_ok", "level": 3, "url": "https://min-repo.com/tag/%E3%83%A9%E3%82%A4%E3%82%AA%E3%83%B3/", "interval_s": 15.0}
 {"t": "2026-12-05T10:51:12+00:00", "event": "start", "reason": "別々のページが6回続けて空", "level": 0, "minutes": 15, "url": "https://min-repo.com/tag/%E3%81%BF%E3%81%A8%E3%82%84%E9%8C%A6%E7%B3%B8%E7%94%BA%E5%8D%97%E5%8F%A3%E5%BA%97/", "interval_s": 15.0}
+{"t": "2026-12-05T11:18:03+00:00", "event": "probe_ok", "level": 0, "url": "https://min-repo.com/tag/%E3%81%BF%E3%81%A8%E3%82%84%E9%8C%A6%E7%B3%B8%E7%94%BA%E5%8D%97%E5%8F%A3%E5%BA%97/", "interval_s": 15.0}
+{"t": "2026-12-05T11:43:28+00:00", "event": "start", "reason": "別々のページが6回続けて空", "level": 1, "minutes": 30, "url": "https://min-repo.com/3508250/", "interval_s": 15.0}
