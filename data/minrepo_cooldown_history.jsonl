@@ -38,3 +38,4 @@
 {"t": "2026-12-05T03:51:56+00:00", "event": "probe_ng", "level": 3, "url": "https://min-repo.com/3505820/", "status": 200, "bytes": 408, "interval_s": 15.0}
 {"t": "2026-12-05T03:51:56+00:00", "event": "start", "reason": "休止明けの試しの1回も断られた(200)", "level": 3, "minutes": 120, "url": "https://min-repo.com/3505820/", "interval_s": 15.0}
 {"t": "2026-12-05T06:01:04+00:00", "event": "probe_ok", "level": 3, "url": "https://min-repo.com/tag/%E9%98%BF%E4%BD%90%E3%83%B6%E8%B0%B7%E3%82%AA%E3%83%BC%E3%82%B7%E3%83%A3%E3%83%B3/", "interval_s": 15.0}
+{"t": "2026-12-05T06:58:00+00:00", "event": "start", "reason": "別々のページが6回続けて空", "level": 3, "minutes": 120, "url": "https://min-repo.com/tag/%E3%83%A9%E3%82%A4%E3%82%AA%E3%83%B3/", "interval_s": 15.0}
