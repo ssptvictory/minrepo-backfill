@@ -32,6 +32,7 @@ def get(url):
         raise RuntimeError("このスクリプトの回数上限に達した")
     if b.site_cooldown_until():
         raise b.SiteUnavailable("みんレポ休止中")
+    b._hold_probe()  # 一時停止中なら試しの1回だけ(解除できなければ SiteUnavailable)
     if _n:
         time.sleep(DELAY)
     _n += 1

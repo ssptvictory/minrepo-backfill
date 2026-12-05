@@ -202,7 +202,62 @@ def jst_now():
     return datetime.now(timezone.utc) + timedelta(hours=9)
 
 
+# ---- 一時停止(2026-12-05) ----
+# 記事ページに確認ページ(約408バイト)が返り続けた(12/4: 1,165回中1,154回、12/5: 443回すべて)ため、全収集を止める。
+# 止めている間は PROBE_EVERY_H 時間に1回だけ、決めた記事ページ(probe_url)を1回取って試す。
+# 試しが通り、かつ止めてから MIN_HOLD_H 時間たっていれば再開。通らない間は止め続ける(自動では期限切れにしない)。
+# 経過は minrepo_hold.json の probes と minrepo_cooldown_history.jsonl。
+HOLD_PATH = DATA_DIR / "minrepo_hold.json"
+
+
+def _hold_state():
+    try:
+        st = json.loads(HOLD_PATH.read_text())
+    except Exception:
+        return None
+    return None if st.get("lifted") else st
+
+
+def _hold_next_probe(st):
+    last = st.get("last_probe") or st["since"]
+    return datetime.fromisoformat(last) + timedelta(hours=float(st.get("probe_every_h", 6)))
+
+
+def _hold_probe():
+    """一時停止中で試しの時刻が来ていれば、記事ページを1回だけ取って試す。通って最低期間を過ぎていれば解除。
+    解除できなければ SiteUnavailable を投げる(その実行ではこれ以上アクセスしない)。"""
+    st = _hold_state()
+    if not st:
+        return
+    now = datetime.now(timezone.utc)
+    if _hold_next_probe(st) > now:
+        raise SiteUnavailable(f"みんレポ一時停止中(次の試し {_hold_next_probe(st):%m-%d %H:%M}UTC)")
+    url = st["probe_url"]
+    resp = _get(url, dict(HEADERS))
+    resp.encoding = "utf-8"
+    if resp.status_code < 500 and _ensure_challenge_solved(resp):
+        resp = _get(url, dict(HEADERS))
+        resp.encoding = "utf-8"
+    ok = resp.status_code < 500 and len(resp.text) >= 2000
+    st["last_probe"] = now.isoformat(timespec="seconds")
+    st.setdefault("probes", []).append({"t": st["last_probe"], "ok": ok, "status": resp.status_code, "bytes": len(resp.content)})
+    min_until = datetime.fromisoformat(st["since"]) + timedelta(hours=float(st.get("min_hold_h", 24)))
+    if ok and now >= min_until:
+        st["lifted"] = now.isoformat(timespec="seconds")
+    HOLD_PATH.write_text(json.dumps(st, ensure_ascii=False, indent=1))
+    _cooldown_history({"event": "hold_probe_ok" if ok else "hold_probe_ng", "url": url, "status": resp.status_code,
+                       "bytes": len(resp.content), "lifted": bool(st.get("lifted"))})
+    if not st.get("lifted"):
+        raise SiteUnavailable(f"みんレポ一時停止中(試しは{'通った・最低期間の前' if ok else '断られた'})")
+    print(f"    (一時停止の試しが通ったので再開: {url})")
+
+
 def site_cooldown_until():
+    st = _hold_state()
+    if st:  # 一時停止中: 次の試しの時刻までは休止と同じ扱い(試しの時刻が来たら fetch() の最初で試す)
+        nxt = _hold_next_probe(st)
+        if nxt > datetime.now(timezone.utc):
+            return nxt
     try:
         st = json.loads(SITE_COOLDOWN_PATH.read_text())
         until = datetime.fromisoformat(st["until"])
@@ -532,6 +587,7 @@ def fetch(url: str, referer: str = None, retries: int = 3) -> requests.Response:
     until = site_cooldown_until()
     if until:  # どのスクリプトからでも、休止中はアクセスしない
         raise SiteUnavailable(f"みんレポ休止中({until:%m-%d %H:%M}UTCまで)")
+    _hold_probe()  # 一時停止中なら、試しの1回だけして、解除できなければここで止まる
     if _recently_empty(url):  # 24時間以内に空だったページは取りに行かない(呼び出し元には空ページとして返す)
         print(f"    (24時間以内に空だったページなので取りに行かない: {url})")
         return _SkippedResponse(url)

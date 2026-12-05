@@ -1,0 +1,9 @@
+{
+ "since": "2026-12-05T13:35:26+00:00",
+ "reason": "記事ページに約408バイトの確認ページが返り続けた(12/4: 1,165回中1,154回、12/5: 443回すべて)",
+ "probe_url": "https://min-repo.com/3511151/",
+ "probe_every_h": 6,
+ "min_hold_h": 24,
+ "last_probe": null,
+ "probes": []
+}
