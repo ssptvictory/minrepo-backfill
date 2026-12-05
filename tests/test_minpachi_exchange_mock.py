@@ -191,6 +191,29 @@ def main():
         check(len(rows) == 2, "1回の店数の上限を守る")
         s.MAX_HALLS = 60
 
+    for a, b, want in [
+        ("埼玉県草加市清門3-1-13", "埼玉県草加市清門三丁目1番地　13", True),
+        ("愛知県あま市森5-1-1", "愛知県あま市森5丁目1番地の1", True),
+        ("東京都港区芝二十三丁目4番5号", "東京都港区芝23-4-5", True),
+        ("埼玉県蕨市塚越1-2-1", "東京都品川区小山3-26-5", False),
+    ]:
+        check(s.address_matches(a, b) is want, f"住所の照合 {b} → {want}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        old = pd.DataFrame([{c: None for c in s.COLUMNS} | {
+            "hall_name": "店A", "status": "address_mismatch", "minpachi_url": BASE + "a/",
+            "minpachi_address": "東京都豊島区南池袋一丁目2番地　3", "address_match": False,
+            "lend_prices": "{}", "exchange_rates": '{"4円パチンコ": "28玉"}', "replay_limits": "{}",
+            "last_checked_date": "2026-12-05"}])
+        setup(tmp, existing=old)
+        s.MAX_HALLS = 0
+        sess = FakeSession()
+        run(sess, today=date(2026, 12, 6))
+        saved = pd.read_parquet(s.OUT_PATH).set_index("hall_name")
+        check(not sess.urls and saved.loc["店A", "status"] == "ok",
+              "照合を直したら、前に住所違いだった店をアクセスせずに ok に戻す")
+        s.MAX_HALLS = 60
+
     print("NG あり" if FAILED else "すべて OK")
     sys.exit(1 if FAILED else 0)
 

@@ -159,8 +159,24 @@ def parse_hall_page(html):
     return out
 
 
+_KANJI = {"〇": 0, "一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
+
+
+def _kanji_to_int(k):
+    """一〜九十九の漢数字を数に(十・二十三 など)。"""
+    if "十" in k:
+        a, _, b = k.partition("十")
+        return (_KANJI[a] if a else 1) * 10 + (_KANJI[b] if b else 0)
+    n = 0
+    for ch in k:
+        n = n * 10 + _KANJI[ch]
+    return n
+
+
 def norm_address(s):
     s = unicodedata.normalize("NFKC", str(s or ""))
+    s = re.sub(r"([〇一二三四五六七八九十]+)(?=丁目|番|号)", lambda m: str(_kanji_to_int(m.group(1))), s)
+    s = s.replace("番地の", "-")
     s = re.sub(r"〒?\s*\d{3}-?\d{4}", "", s)
     s = s.replace("地図へ", "")
     s = re.sub(r"[‐-‒–—―ー−－]", "-", s)
@@ -267,6 +283,24 @@ def check_hall(f, name, address, url_hint):
     return row
 
 
+def recheck_addresses(existing, entry):
+    """前に取った住所を、今の照合で見直す(アクセスはしない)。照合の直しを過去の分にも効かせる。"""
+    if not len(existing):
+        return existing
+    addr = dict(zip(entry["hall_name"], entry["address"]))
+    existing = existing.copy()
+    for i, r in existing.iterrows():
+        if r["status"] not in ("ok", "address_mismatch") or not r["minpachi_address"]:
+            continue
+        match = address_matches(addr.get(r["hall_name"]), r["minpachi_address"])
+        existing.at[i, "address_match"] = match
+        if match is False:
+            existing.at[i, "status"] = "address_mismatch"
+        elif r["status"] == "address_mismatch":
+            existing.at[i, "status"] = "ok" if json.loads(r["exchange_rates"] or "{}") else "no_rate_section"
+    return existing
+
+
 def save(existing, rows):
     new = pd.DataFrame(rows, columns=COLUMNS)
     combined = pd.concat([existing[COLUMNS], new], ignore_index=True) if len(existing) else new
@@ -284,7 +318,7 @@ def run(fetcher=None, today=None):
     f = fetcher or Fetcher()
     entry = pd.read_parquet(ENTRY_RULES_PATH)
     priority = set(json.loads(PRIORITY_PATH.read_text())["halls"]) if PRIORITY_PATH.exists() else set()
-    existing = load_existing()
+    existing = recheck_addresses(load_existing(), entry)
     targets = choose_targets(entry, priority, existing, today)[:MAX_HALLS]
     urls = known_urls(existing)
     addr = dict(zip(entry["hall_name"], entry["address"]))
@@ -303,7 +337,7 @@ def run(fetcher=None, today=None):
     except Refused as e:
         print(f"断られたので終わる: {e}")
     print(f"アクセス {f.count}回")
-    if rows:
+    if rows or len(existing):
         combined = save(existing, rows)
         print(f"保存: {OUT_PATH.name}({len(combined)}行、今回 {len(rows)}店)")
     return rows
