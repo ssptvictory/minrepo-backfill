@@ -6,3 +6,6 @@
 {"t": "2026-12-07T07:42:07.875+00:00", "s": "scrape_unit_bonus_history", "k": "article", "u": "/3511151/", "st": 200, "n": 408, "ms": 197, "Server": "nginx"}
 {"t": "2026-12-07T13:41:48.581+00:00", "s": "scrape_unit_bonus_history", "k": "article", "u": "/3511151/", "st": 200, "n": 408, "ms": 634, "Server": "nginx"}
 {"t": "2026-12-07T13:42:19.077+00:00", "s": "scrape_unit_bonus_history", "k": "article", "u": "/3511151/", "st": 200, "n": 408, "ms": 297, "Server": "nginx"}
+{"t": "2026-12-07T14:01:06.172+00:00", "s": "backfill_minrepo_full", "k": "tag", "u": "/tag/%E3%83%9E%E3%83%AB%E3%83%8F%E3%83%B3%E5%B7%9D%E5%8F%A3%E5%BA%97/", "st": 200, "n": 185044, "ms": 1298, "Server": "nginx"}
+{"t": "2026-12-07T14:01:21.370+00:00", "s": "backfill_minrepo_full", "k": "article", "u": "/3514823/", "st": 200, "n": 408, "ms": 198, "Server": "nginx"}
+{"t": "2026-12-07T14:01:51.751+00:00", "s": "backfill_minrepo_full", "k": "article", "u": "/3514823/", "st": 200, "n": 408, "ms": 182, "Server": "nginx"}
