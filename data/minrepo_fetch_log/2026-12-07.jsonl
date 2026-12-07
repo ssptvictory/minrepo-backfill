@@ -2,3 +2,5 @@
 {"t": "2026-12-06T19:41:54.254+00:00", "s": "scrape_area_slump", "k": "article", "u": "/3511151/", "st": 200, "n": 408, "ms": 195, "Server": "nginx"}
 {"t": "2026-12-07T01:41:29.882+00:00", "s": "scrape_area_slump", "k": "article", "u": "/3511151/", "st": 200, "n": 408, "ms": 515, "Server": "nginx"}
 {"t": "2026-12-07T01:42:00.230+00:00", "s": "scrape_area_slump", "k": "article", "u": "/3511151/", "st": 200, "n": 408, "ms": 170, "Server": "nginx"}
+{"t": "2026-12-07T07:41:37.229+00:00", "s": "scrape_unit_bonus_history", "k": "article", "u": "/3511151/", "st": 200, "n": 408, "ms": 795, "Server": "nginx"}
+{"t": "2026-12-07T07:42:07.875+00:00", "s": "scrape_unit_bonus_history", "k": "article", "u": "/3511151/", "st": 200, "n": 408, "ms": 197, "Server": "nginx"}
