@@ -232,15 +232,42 @@ def _hold_probe():
     now = datetime.now(timezone.utc)
     if _hold_next_probe(st) > now:
         raise SiteUnavailable(f"みんレポ一時停止中(次の試し {_hold_next_probe(st):%m-%d %H:%M}UTC)")
-    url = st["probe_url"]
-    resp = _get(url, dict(HEADERS))
-    resp.encoding = "utf-8"
-    if resp.status_code < 500 and _ensure_challenge_solved(resp):
-        resp = _get(url, dict(HEADERS))
-        resp.encoding = "utf-8"
+    def _get_solved(u, referer=None):
+        h = dict(HEADERS)
+        if referer:
+            h["Referer"] = referer
+        r = _get(u, h)
+        r.encoding = "utf-8"
+        if r.status_code < 500 and _ensure_challenge_solved(r):
+            r = _get(u, h)
+            r.encoding = "utf-8"
+        return r
+
+    rec = {}
+    url = st.get("probe_url")
+    if st.get("probe_hall"):  # 2026-12-07: 手元に残した古いリンクではなく、店の一覧ページから今の最新記事のリンクを取って試す
+        tag_url = f"https://min-repo.com/tag/{quote(st['probe_hall'], safe='')}/"
+        tr = _get_solved(tag_url)
+        rec["tag"] = {"status": tr.status_code, "bytes": len(tr.content)}
+        links = []
+        if len(tr.text) >= 2000:
+            for a in BeautifulSoup(tr.text, "html.parser").select(".table_wrap table tr a[href]"):
+                links.append((a.get_text(strip=True), a["href"]))
+        if links:
+            rec["tag"]["latest"] = links[0][0]
+            href = links[0][1]
+            url = href if href.startswith("http") else f"https://min-repo.com{href}"
+            resp = _get_solved(url, referer=tag_url)   # 一覧ページのリンクから開く(実際にたどった道筋どおりの Referer)
+        else:
+            resp = tr
+            url = tag_url
+    else:
+        resp = _get_solved(url)
+    if len(resp.text) < 2000:  # 何が返ってきているかを見るため、短いページは先頭だけ残す
+        rec["head"] = re.sub(r"\s+", " ", resp.text)[:300]
     ok = resp.status_code < 500 and len(resp.text) >= 2000
     st["last_probe"] = now.isoformat(timespec="seconds")
-    st.setdefault("probes", []).append({"t": st["last_probe"], "ok": ok, "status": resp.status_code, "bytes": len(resp.content)})
+    st.setdefault("probes", []).append({"t": st["last_probe"], "ok": ok, "url": url, "status": resp.status_code, "bytes": len(resp.content), **rec})
     min_until = datetime.fromisoformat(st["since"]) + timedelta(hours=float(st.get("min_hold_h", 24)))
     if ok and now >= min_until:
         st["lifted"] = now.isoformat(timespec="seconds")
