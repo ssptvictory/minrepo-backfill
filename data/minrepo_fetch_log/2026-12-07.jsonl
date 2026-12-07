@@ -4,3 +4,5 @@
 {"t": "2026-12-07T01:42:00.230+00:00", "s": "scrape_area_slump", "k": "article", "u": "/3511151/", "st": 200, "n": 408, "ms": 170, "Server": "nginx"}
 {"t": "2026-12-07T07:41:37.229+00:00", "s": "scrape_unit_bonus_history", "k": "article", "u": "/3511151/", "st": 200, "n": 408, "ms": 795, "Server": "nginx"}
 {"t": "2026-12-07T07:42:07.875+00:00", "s": "scrape_unit_bonus_history", "k": "article", "u": "/3511151/", "st": 200, "n": 408, "ms": 197, "Server": "nginx"}
+{"t": "2026-12-07T13:41:48.581+00:00", "s": "scrape_unit_bonus_history", "k": "article", "u": "/3511151/", "st": 200, "n": 408, "ms": 634, "Server": "nginx"}
+{"t": "2026-12-07T13:42:19.077+00:00", "s": "scrape_unit_bonus_history", "k": "article", "u": "/3511151/", "st": 200, "n": 408, "ms": 297, "Server": "nginx"}
