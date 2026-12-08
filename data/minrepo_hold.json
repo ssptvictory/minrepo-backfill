@@ -4,7 +4,7 @@
  "probe_url": "https://min-repo.com/3511151/",
  "probe_every_h": 6,
  "min_hold_h": 24,
- "last_probe": "2026-12-08T08:01:37+00:00",
+ "last_probe": "2026-12-08T14:01:47+00:00",
  "probes": [
   {
    "t": "2026-12-05T19:40:45+00:00",
@@ -105,6 +105,19 @@
     "latest": "12/7(月)"
    },
    "head": "<script type=\"text/javascript\"> (async function() { try { const response = await fetch('https://min-repo.com/wp-admin/admin-ajax.php', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'action=w_scd_n&_ajax_nonce=e7c1099416' }); if (response.ok) { window.locat"
+  },
+  {
+   "t": "2026-12-08T14:01:47+00:00",
+   "ok": false,
+   "url": "https://min-repo.com/3516745/",
+   "status": 200,
+   "bytes": 408,
+   "tag": {
+    "status": 200,
+    "bytes": 185140,
+    "latest": "12/7(月)"
+   },
+   "head": "<script type=\"text/javascript\"> (async function() { try { const response = await fetch('https://min-repo.com/wp-admin/admin-ajax.php', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'action=w_scd_n&_ajax_nonce=5e21157c3a' }); if (response.ok) { window.locat"
   }
  ],
  "probe_hall": "マルハン川口店",

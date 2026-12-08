@@ -57,3 +57,4 @@
 {"t": "2026-12-07T20:02:14+00:00", "event": "hold_probe_ng", "url": "https://min-repo.com/3514823/", "status": 200, "bytes": 408, "lifted": false, "interval_s": 15.0}
 {"t": "2026-12-08T02:02:20+00:00", "event": "hold_probe_ng", "url": "https://min-repo.com/3516745/", "status": 200, "bytes": 408, "lifted": false, "interval_s": 15.0}
 {"t": "2026-12-08T08:02:24+00:00", "event": "hold_probe_ng", "url": "https://min-repo.com/3516745/", "status": 200, "bytes": 408, "lifted": false, "interval_s": 15.0}
+{"t": "2026-12-08T14:02:34+00:00", "event": "hold_probe_ng", "url": "https://min-repo.com/3516745/", "status": 200, "bytes": 408, "lifted": false, "interval_s": 15.0}
