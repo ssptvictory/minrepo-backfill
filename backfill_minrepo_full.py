@@ -219,6 +219,8 @@ def _hold_state():
 
 
 def _hold_next_probe(st):
+    if st.get("no_probe"):  # 完全停止(2026-12-09): 試しもしない。解除は minrepo_hold.json の no_probe を外すか lifted を書く
+        return datetime(9999, 1, 1, tzinfo=timezone.utc)
     last = st.get("last_probe") or st["since"]
     return datetime.fromisoformat(last) + timedelta(hours=float(st.get("probe_every_h", 6)))
 
