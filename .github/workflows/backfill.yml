@@ -18,8 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     env:
-      # スランプグラフの実験のスイッチ(2026-12-04 有効化)。"0" にするか data/slump_experiment.json の期限を過ぎると止まる
-      AREA_SLUMP_ENABLED: "1"
+      # スランプグラフの実験のスイッチ(2026-12-04 有効化、2026-12-09 やめた)。"0" にするか data/slump_experiment.json の期限を過ぎると止まる
+      AREA_SLUMP_ENABLED: "0"
+      # 地域外の店の台ごとのBB/RB(2026-12-09 止めた。再開後の量を抑えるため)。"1" で動く
+      OUTSIDE_BONUS_ENABLED: "0"
     steps:
       - uses: actions/checkout@v4
 
@@ -67,7 +69,7 @@ jobs:
 
       # 台ごとのBB/RB: 地域外の店(最後に取ってから日数がたった台から。スランプの今日の残り回数は1日の上限から残す)
       - name: Run unit bonus history (BB/RB, other halls)
-        if: steps.slot.outputs.skip != 'true'
+        if: steps.slot.outputs.skip != 'true' && env.OUTSIDE_BONUS_ENABLED == '1'
         continue-on-error: true
         env:
           UNIT_BONUS_SCOPE: "outside"

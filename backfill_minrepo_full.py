@@ -151,7 +151,7 @@ FOLLOWUP_SHORT_LIMIT = 12   # 続けて取るページ(台・全台一覧・機�
                             # 断られた判定には使わず、念のため別々に12続けて空なら止める
 # 休止は「断られたら15分待って1回だけ試す。だめなら30分→60分→120分」(2026-12-03、以前は一律2時間)。
 # 試しの1回が通れば普通に再開。再開して60分以内にまた断られたら、前回の1段上から始める。
-COOLDOWN_STEPS_MIN = [15, 30, 60, 120]
+COOLDOWN_STEPS_MIN = [120, 240, 480]   # 2026-12-09: 断られたら最初から2時間休む(以前は15分から)
 COOLDOWN_ESCALATE_WITHIN_MIN = 60
 COOLDOWN_HISTORY_PATH = DATA_DIR / "minrepo_cooldown_history.jsonl"
 _consecutive_5xx = 0
@@ -185,8 +185,8 @@ class _SkippedResponse:
 # みんレポへのアクセス数の上限(全スクリプト合計、日本時間で数える)。2026-11-28 に一時ブロックされたため設けた。
 # 毎日の更新に要る量は 全台データ 約1,500回/日 + 台ごとのBB/RB 約3,800回/日 の見込み。
 BUDGET_PATH = DATA_DIR / "minrepo_request_budget.json"
-DAILY_REQUEST_CAP = int(os.environ.get("MINREPO_DAILY_CAP", "6000"))
-HOURLY_REQUEST_CAP = int(os.environ.get("MINREPO_HOURLY_CAP", "400"))
+DAILY_REQUEST_CAP = int(os.environ.get("MINREPO_DAILY_CAP", "2500"))   # 2026-12-09 6000→2500(再開後の量を抑える)
+HOURLY_REQUEST_CAP = int(os.environ.get("MINREPO_HOURLY_CAP", "250"))  # 2026-12-09 400→250
 
 
 class SiteUnavailable(BaseException):
