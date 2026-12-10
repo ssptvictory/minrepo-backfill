@@ -4,7 +4,7 @@
  "probe_url": "https://min-repo.com/3511151/",
  "probe_every_h": 6,
  "min_hold_h": 24,
- "last_probe": "2026-12-08T20:01:57+00:00",
+ "last_probe": "2026-12-10T06:00:59+00:00",
  "probes": [
   {
    "t": "2026-12-05T19:40:45+00:00",
@@ -131,12 +131,24 @@
     "latest": "12/7(月)"
    },
    "head": "<script type=\"text/javascript\"> (async function() { try { const response = await fetch('https://min-repo.com/wp-admin/admin-ajax.php', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'action=w_scd_n&_ajax_nonce=5e21157c3a' }); if (response.ok) { window.locat"
+  },
+  {
+   "t": "2026-12-10T06:00:59+00:00",
+   "ok": false,
+   "url": "https://min-repo.com/3520511/",
+   "status": 200,
+   "bytes": 408,
+   "tag": {
+    "status": 200,
+    "bytes": 185141,
+    "latest": "12/9(水)"
+   },
+   "head": "<script type=\"text/javascript\"> (async function() { try { const response = await fetch('https://min-repo.com/wp-admin/admin-ajax.php', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'action=w_scd_n&_ajax_nonce=28a745d150' }); if (response.ok) { window.locat"
   }
  ],
  "probe_hall": "マルハン川口店",
  "probe_note": "2026-12-07から、店の一覧ページで今の最新記事のリンクを取ってから試す(probe_url は一覧が取れないときの予備)",
  "no_probe": true,
  "no_probe_since": "2026-12-09",
- "no_probe_note": "完全停止。6時間ごとの試しもしない。再開するときは no_probe を消す(手で)",
- "probe_once": true
+ "no_probe_note": "完全停止。6時間ごとの試しもしない。再開するときは no_probe を消す(手で)"
 }
