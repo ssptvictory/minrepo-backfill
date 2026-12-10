@@ -137,5 +137,6 @@
  "probe_note": "2026-12-07から、店の一覧ページで今の最新記事のリンクを取ってから試す(probe_url は一覧が取れないときの予備)",
  "no_probe": true,
  "no_probe_since": "2026-12-09",
- "no_probe_note": "完全停止。6時間ごとの試しもしない。再開するときは no_probe を消す(手で)"
+ "no_probe_note": "完全停止。6時間ごとの試しもしない。再開するときは no_probe を消す(手で)",
+ "probe_once": true
 }

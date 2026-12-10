@@ -219,6 +219,8 @@ def _hold_state():
 
 
 def _hold_next_probe(st):
+    if st.get("probe_once"):  # 1回だけ試す(2026-12-10): 次の実行ですぐ試し、試したら probe_once を消す
+        return datetime(2000, 1, 1, tzinfo=timezone.utc)
     if st.get("no_probe"):  # 完全停止(2026-12-09): 試しもしない。解除は minrepo_hold.json の no_probe を外すか lifted を書く
         return datetime(9999, 1, 1, tzinfo=timezone.utc)
     last = st.get("last_probe") or st["since"]
@@ -271,7 +273,9 @@ def _hold_probe():
     st["last_probe"] = now.isoformat(timespec="seconds")
     st.setdefault("probes", []).append({"t": st["last_probe"], "ok": ok, "url": url, "status": resp.status_code, "bytes": len(resp.content), **rec})
     min_until = datetime.fromisoformat(st["since"]) + timedelta(hours=float(st.get("min_hold_h", 24)))
-    if ok and now >= min_until:
+    if st.pop("probe_once", None):
+        pass  # 1回だけの試しは、通っても解除しない(完全停止 no_probe のまま)
+    elif ok and now >= min_until and not st.get("no_probe"):
         st["lifted"] = now.isoformat(timespec="seconds")
     HOLD_PATH.write_text(json.dumps(st, ensure_ascii=False, indent=1))
     _cooldown_history({"event": "hold_probe_ok" if ok else "hold_probe_ng", "url": url, "status": resp.status_code,
