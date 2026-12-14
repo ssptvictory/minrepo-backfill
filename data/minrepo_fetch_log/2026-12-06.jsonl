@@ -1,0 +1,7 @@
+{"t": "2026-12-05T19:40:46.232+00:00", "s": "backfill_minrepo_full", "k": "article", "u": "/3511151/", "st": 200, "n": 408, "ms": 885, "Server": "nginx"}
+{"t": "2026-12-05T19:41:16.563+00:00", "s": "backfill_minrepo_full", "k": "article", "u": "/3511151/", "st": 200, "n": 408, "ms": 174, "Server": "nginx"}
+{"t": "2026-12-06T01:40:50.869+00:00", "s": "backfill_minrepo_full", "k": "article", "u": "/3511151/", "st": 200, "n": 0, "ms": 950, "Server": "nginx"}
+{"t": "2026-12-06T07:41:01.176+00:00", "s": "scrape_unit_bonus_history", "k": "article", "u": "/3511151/", "st": 200, "n": 408, "ms": 654, "Server": "nginx"}
+{"t": "2026-12-06T07:41:31.606+00:00", "s": "scrape_unit_bonus_history", "k": "article", "u": "/3511151/", "st": 200, "n": 408, "ms": 241, "Server": "nginx"}
+{"t": "2026-12-06T13:41:09.276+00:00", "s": "scrape_unit_bonus_history", "k": "article", "u": "/3511151/", "st": 200, "n": 408, "ms": 785, "Server": "nginx"}
+{"t": "2026-12-06T13:41:39.782+00:00", "s": "scrape_unit_bonus_history", "k": "article", "u": "/3511151/", "st": 200, "n": 408, "ms": 240, "Server": "nginx"}
