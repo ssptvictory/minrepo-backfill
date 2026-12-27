@@ -1,0 +1,46 @@
+name: Scrape minpachi exchange rates
+
+on:
+  schedule:
+    # 毎日 JST 11:10 = UTC 02:10。1回60店まで・間隔3秒以上(minpachi_exchange_rate_scraper.py)
+    - cron: "10 2 * * *"
+  workflow_dispatch: {}
+
+concurrency:
+  # みんパチへのアクセスは同時に1本だけ(入場方法の取得と同じグループ)
+  group: minpachi
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run minpachi exchange rate scraper
+        run: python3 minpachi_exchange_rate_scraper.py
+
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/minpachi_exchange_rates.parquet
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: minpachi exchange rates $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          if ! git pull --rebase; then
+            echo "::warning::pull --rebase failed. This run's data is dropped; the next run fetches the same halls again."
+            git rebase --abort || true
+            exit 0
+          fi
+          git push
